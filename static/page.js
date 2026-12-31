@@ -1,4 +1,4 @@
-// The small things: the message box you can try, tabs, the words on Info, and the green moment.
+// The small things: the message box you can try, tabs, the words on Info, and the moment of colour.
 {
   const $ = (id) => document.getElementById(id);
 
@@ -17,6 +17,8 @@
     const tabs = [...list.querySelectorAll("[role=tab]")];
     const open = (tab, focus) => {
       for (const t of tabs) { const on = t === tab; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; const panel = $(t.getAttribute("aria-controls")); if (panel.classList.contains("turn")) panel.classList.toggle("on", on); else panel.hidden = !on; }
+      // The line above the tabs names the same system.
+      for (const p of document.querySelectorAll("[data-of]")) p.classList.toggle("on", p.dataset.of === tab.getAttribute("aria-controls"));
       if (focus) tab.focus();
     };
     for (const [i, tab] of tabs.entries()) {
@@ -49,12 +51,14 @@
     addEventListener("hashchange", named); named();
   }
 
-  // The page turns green as this part arrives, and lets go of it after.
+  // The page turns green, or blue in the dark, as this part comes to the middle, and lets go of it after, in step with the scrolling.
   const bloom = document.querySelector(".bloom");
   if (bloom) {
-    bloom.classList.add("off");
-    const watch = new IntersectionObserver(([e]) => bloom.classList.toggle("off", !e.isIntersecting), { rootMargin: "-42% 0px -42% 0px" });
-    watch.observe(bloom);
+    const light = () => {
+      const { top, bottom } = bloom.getBoundingClientRect(), far = Math.abs((top + bottom - innerHeight) / 2) / innerHeight;
+      const t = Math.max(0, Math.min(1, (0.95 - far) / 0.55)); bloom.style.setProperty("--lit", (t * t * (3 - 2 * t)).toFixed(3));
+    };
+    addEventListener("scroll", light, { passive: true }); addEventListener("resize", light); light();
   }
 
   // Info does not scroll: one turn of the wheel or one swipe is one step, unless the window is so low that it must.

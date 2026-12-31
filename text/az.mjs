@@ -1,10 +1,6 @@
 export default {
   lang: "az", other: { lang: "en", label: "EN", name: "English" },
-  nav: { info: "Məlumat", download: "Yüklə", skip: "Mətnə keç" },
-  footer: {
-    note: "Goch erkən beta versiyadır.",
-    credit: "Oflayn ensiklopediya Azərbaycanca Vikipediyadır, noyabr 2023, CC BY-SA 3.0. Mətn Inter, ad isə Almendra şrifti ilə yazılıb, hər ikisi SIL Open Font License ilə yayılır.",
-  },
+  nav: { pages: "Səhifələr", home: "Ana səhifə", info: "Məlumat", download: "Yüklə", skip: "Mətnə keç", theme: "İşıqlı və ya tünd görünüşə keç" },
   home: {
     title: "Goch",
     description: "Goch qovluqlarınızda istənilən modellə işləyən masaüstü agent proqramıdır. İçində kompüterinizdə internetsiz işləyən bir model də var.",
@@ -69,9 +65,11 @@ export default {
   },
   download: {
     title: "Goch-u yükləyin",
-    description: "Windows 11 üçün Goch-u yükləyin.",
+    description: "Goch-u Windows, macOS və ya Linux üçün yükləyin.",
     h1: "Goch-u yükləyin",
-    soon: "Beta hələ açılmayıb. Windows üçün quraşdırma faylı burada olacaq.",
+    closed: "Beta hələ açılmayıb.",
+    place: (system) => `${system} üçün quraşdırma faylı burada olacaq.`,
+    tba: "Elan olunacaq",
     ready: "Model proqramın içindədir, başqa heç nə qurmaq lazım deyil.",
     get: (name, size) => `Windows üçün yüklə (${size})`,
     sum: "SHA-256",

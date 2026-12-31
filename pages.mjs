@@ -8,6 +8,8 @@ const inner = (svg) => svg.replace(/^[\s\S]*?<svg[^>]*>/, "").replace(/<\/svg>\s
 const HEAD = inner(read("tools/shapes/head.svg")), NAME = inner(read("tools/shapes/word.svg"));
 
 const logo = `<svg class="tile" viewBox="0 0 1000 1000" aria-hidden="true"><rect width="1000" height="1000" rx="225"/><g transform="translate(140 130) scale(.72)">${HEAD}</g></svg><svg class="name" viewBox="0 -745 2056 765" role="img" aria-label="Goch">${NAME}</svg>`;
+/** The light and dark switch: a moon by day, a sun by night. */
+const theme = (t) => `<button type="button" class="theme" aria-label="${esc(t.nav.theme)}"><svg class="day" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.4A8.3 8.3 0 0 1 9.6 4 8.3 8.3 0 1 0 20 14.4Z"/></svg><svg class="night" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4"/></svg></button>`;
 /** Where the dots of static/field.js gather. */
 const dots = (shape, cls = "") => `<div class="dots ${cls}" data-dots="${shape}" aria-hidden="true"></div>`;
 const rows = (list) => `<dl class="rows">${each(list, ([name, text]) => `<div><dt>${esc(name)}</dt><dd>${esc(text)}</dd></div>`)}</dl>`;
@@ -37,6 +39,7 @@ function layout(t, page, site, body) {
 <meta property="og:description" content="${esc(text.description)}">${away}
 <link rel="alternate" hreflang="${t.other.lang}" href="${other}${file}">
 <link rel="icon" href="${root}static/img/icon.svg" type="image/svg+xml">
+<script src="${root}static/theme.js"></script>
 <link rel="preload" href="${root}static/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${root}static/site.css">
 <noscript><link rel="stylesheet" href="${root}static/plain.css"></noscript>
@@ -47,17 +50,19 @@ function layout(t, page, site, body) {
 <canvas id="field" aria-hidden="true"></canvas>
 <header class="top">
 <a class="logo" href="index.html">${logo}</a>
-<nav>
-${each(["info", "download"], (id) => `<a href="${id}.html"${id === page ? ' aria-current="page"' : ""}>${esc(t.nav[id])}</a>`)}
-<a href="${other}${file}" lang="${t.other.lang}" hreflang="${t.other.lang}" aria-label="${t.other.name}">${t.other.label}</a>
+<nav aria-label="${esc(t.nav.pages)}">
+${each(["home", "info", "download"], (id) => `<a class="to-${id}" href="${id === "home" ? "index" : id}.html"${id === page ? ' aria-current="page"' : ""}>${esc(t.nav[id])}</a>`)}
 </nav>
+<div class="set">
+<a href="${other}${file}" lang="${t.other.lang}" hreflang="${t.other.lang}" aria-label="${t.other.name}">${t.other.label}</a>
+${theme(t)}
+</div>
 </header>
 <main id="text">
 ${body}
 </main>${page === "home" ? `
 <footer>
-<div><a class="logo" href="index.html">${logo}</a><nav><a href="info.html">${esc(t.nav.info)}</a><a href="download.html">${esc(t.nav.download)}</a><a href="${other}${file}" lang="${t.other.lang}">${t.other.name}</a></nav></div>
-<p>${esc(t.footer.note)} ${esc(t.footer.credit)}</p>
+<div><a class="logo" href="index.html">${logo}</a><nav><a href="info.html">${esc(t.nav.info)}</a><a href="download.html">${esc(t.nav.download)}</a><a href="${other}${file}" lang="${t.other.lang}">${t.other.name}</a>${theme(t)}</nav></div>
 </footer>` : ""}
 <script src="${root}static/dots.js" defer></script>
 <script src="${root}static/field.js" defer></script>
@@ -147,16 +152,20 @@ ${each(i.topics, (s, n) => `<div class="topic${n ? "" : " on"}" id="${s.id}">
 
 function download(t, site) {
   const d = t.download, ready = site.released, [first] = site.files.windows;
-  const files = (list) => !ready || !list?.length ? "" : `<ul class="files">${each(list, (f) => `<li><a href="${esc(f.url)}">${esc(f.name)}</a> ${size(f.bytes, t.lang)}<details><summary>${d.sum}</summary><code>${esc(f.sha256)}</code></details></li>`)}</ul>`;
+  /** A system without files says only that they are to come; its details wait in the texts. */
+  const open = (s) => ready && site.files[s.id]?.length > 0;
+  const files = (list) => `<ul class="files">${each(list, (f) => `<li><a href="${esc(f.url)}">${esc(f.name)}</a> ${size(f.bytes, t.lang)}<details><summary>${d.sum}</summary><code>${esc(f.sha256)}</code></details></li>`)}</ul>`;
   return `<div class="side">
 <h1>${esc(d.h1)}</h1>
-<p class="lead">${esc(ready ? d.ready : d.soon)}</p>
+<div class="turns lead" aria-live="polite">
+${each(d.systems, (s, i) => `<p class="turn${i ? "" : " on"}" data-of="os-${s.id}">${esc(open(s) ? d.ready : ready ? d.place(s.name) : `${d.closed} ${d.place(s.name)}`)}</p>`)}
+</div>
 ${ready ? `<p><a class="pill" href="${esc(first.url)}">${esc(d.get(first.name, size(first.bytes, t.lang)))}</a></p>` : ""}
 <div class="tabs" role="tablist" aria-label="${esc(d.os)}">
 ${each(d.systems, (s, i) => `<button type="button" role="tab" id="tab-${s.id}" aria-controls="os-${s.id}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ""}>${esc(s.name)}</button>`)}
 </div>
 <div class="turns">
-${each(d.systems, (s, i) => `<div class="turn${i ? "" : " on"}" role="tabpanel" id="os-${s.id}" aria-labelledby="tab-${s.id}"><p>${esc(s.text)}</p>${ready && site.files[s.id]?.length ? `<p>${esc(s.open)}</p>${files(site.files[s.id])}` : ""}</div>`)}
+${each(d.systems, (s, i) => `<div class="turn${i ? "" : " on"}" role="tabpanel" id="os-${s.id}" aria-labelledby="tab-${s.id}">${open(s) ? `<p>${esc(s.text)}</p><p>${esc(s.open)}</p>${files(site.files[s.id])}` : `<p>${esc(d.tba)}</p>`}</div>`)}
 </div>
 </div>
 <div class="figure">${dots("head")}</div>`;

@@ -20,7 +20,8 @@ Open `dist/index.html` to look at it.
 | `static/site.css` | The look, in light and dark. Without scripts, `static/plain.css` shows all of Info and Download at once |
 | `static/field.js` | The dots that gather into shapes. With less motion asked for, the shapes stand still |
 | `static/dots.js` | The shapes as dots, made by `python tools/dots.py` from the drawings in `tools/shapes` |
-| `static/page.js` | The message box you can try, the tabs, the words on Info, the green moment |
+| `static/theme.js` | The light and dark switch. The site follows the computer until you choose; the choice stays in your browser |
+| `static/page.js` | The message box you can try, the tabs, the words on Info, the moment of colour on Home |
 | `static/img` | Pictures of the real window, with real answers |
 
 ## Rules of the look
@@ -28,13 +29,14 @@ Open `dist/index.html` to look at it.
 - Info and Download are one screen each. Nothing scrolls; things change in place.
 - One idea at a time, in one or two short sentences.
 - No red where the page speaks about trust. What stays on your computer is moss
-  green, as in the app, and what was found is sulfur yellow.
+  green, as in the app, and what was found is sulfur yellow. The full view on Home
+  is moss green in light and thunder blue in dark.
 
 ## Opening the downloads
 
 In `site.json`, give each file its `url`, its size in `bytes` and its `sha256`,
 and set `released` to `true`. The Download page then shows the button, the sizes
-and the checksums. The build refuses a released site with a missing address, size or checksum.
+and the checksums. A system without a file says "TBA". The build refuses a released site with a missing address, size or checksum.
 
 ## Publishing
 

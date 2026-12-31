@@ -1,10 +1,6 @@
 export default {
   lang: "en", other: { lang: "az", label: "AZ", name: "Azərbaycanca" },
-  nav: { info: "Info", download: "Download", skip: "Skip to the text" },
-  footer: {
-    note: "Goch is an early beta.",
-    credit: "The offline encyclopedia is Azerbaijani Wikipedia, November 2023, CC BY-SA 3.0. Text is set in Inter and the name in Almendra, both under the SIL Open Font License.",
-  },
+  nav: { pages: "Pages", home: "Home", info: "Info", download: "Download", skip: "Skip to the text", theme: "Switch between light and dark" },
   home: {
     title: "Goch",
     description: "Goch is a desktop agent app that works in your folders with any model, and comes with one that runs offline on your own computer.",
@@ -69,9 +65,11 @@ export default {
   },
   download: {
     title: "Download Goch",
-    description: "Download Goch for Windows 11.",
+    description: "Download Goch for Windows, macOS or Linux.",
     h1: "Download Goch",
-    soon: "The beta is not open yet. The Windows installer will be here.",
+    closed: "The beta is not open yet.",
+    place: (system) => `The ${system} installer will be here.`,
+    tba: "TBA",
     ready: "The model comes inside, so there is nothing else to set up.",
     get: (name, size) => `Download for Windows (${size})`,
     sum: "SHA-256",

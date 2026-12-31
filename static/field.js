@@ -32,23 +32,25 @@
   for (let i = 0; i < N; i++) { seed[i] = rnd(); hue[i] = i % 14 === 0; }
 
   const figures = [...document.querySelectorAll("[data-dots]")];
-  let W = 0, H = 0, scale = 1, now = null, shape = "", since = 0, top = scrollY, dust = 0, ink = "", accents = {}, accent = "tile";
+  let W = 0, H = 0, scale = 1, now = null, shape = "", since = 0, top = scrollY, dust = 0, ink = [0, 0, 0], pale = ink, accents = {}, accent = "tile";
   const mouse = { x: -999, y: -999 };
 
+  const rgb = (el) => getComputedStyle(el).color.match(/[\d.]+/g).slice(0, 3).map(Number);
   const colours = () => { const probe = document.createElement("i"); document.body.append(probe);
-    probe.style.color = "var(--ink)"; ink = getComputedStyle(probe).color; for (const name of ["tile", "found", "local"]) { probe.style.color = `var(--${name})`; accents[name] = getComputedStyle(probe).color; } probe.remove(); };
+    probe.style.color = "var(--ink)"; ink = rgb(probe); probe.style.color = "var(--pale)"; pale = rgb(probe); for (const name of ["tile", "found", "local"]) { probe.style.color = `var(--${name})`; accents[name] = rgb(probe); } probe.remove(); };
 
   /** Where each dot belongs, from the corner of its figure. */
   function gather(figure) {
     const box = figure.getBoundingClientRect(); shape = figure.dataset.dots;
     const loose = shape === "dust";
     if (loose) {
-      // Everywhere but over the words.
-      const words = figure.parentElement.querySelector("p").getBoundingClientRect(), many = W < 700 ? 170 : 520;
+      // Everywhere but over the words, a little past the section, and smaller towards both ends.
+      const words = figure.parentElement.querySelector("p").getBoundingClientRect(), many = W < 700 ? 200 : 620, past = H * 0.14, tall = box.height + past * 2;
       for (let i = 0; i < N; i++) {
-        tx[i] = ((i * 0.7548776662 + 0.3) % 1) * box.width; ty[i] = ((i * 0.569840291) % 1) * box.height;
+        tx[i] = ((i * 0.7548776662 + 0.3) % 1) * box.width; ty[i] = ((i * 0.569840291) % 1) * tall - past;
+        const near = Math.min(1, Math.min(ty[i] + past, tall - past - ty[i]) / (H * 0.42));
         const x = tx[i] + box.left, y = ty[i] + box.top, over = x > words.left - 40 && x < words.right + 40 && y > words.top - 46 && y < words.bottom + 46;
-        ts[i] = i < many && !over ? 0.7 + ((i * 0.618034) % 1) * 1.1 : 0; wait[i] = seed[i] * 0.5;
+        ts[i] = i < many && !over ? (0.7 + ((i * 0.618034) % 1) * 1.1) * near * near * (3 - 2 * near) : 0; wait[i] = seed[i] * 0.5;
       }
       return;
     }
@@ -96,9 +98,9 @@
 
   function draw(ox, oy) {
     pen.setTransform(scale, 0, 0, scale, 0, 0); pen.clearRect(0, 0, W, H);
-    // One dot in fourteen is red, or a part of the drawing has a colour of its own; over the green they are all pale.
+    // One dot in fourteen is red, or a part of the drawing has a colour of its own; over the green or the blue they all turn pale.
     for (const part of [0, 1]) {
-      pen.fillStyle = dust > 0.5 ? "#e6edd3" : part ? accents[accent] : ink;
+      pen.fillStyle = `rgb(${(part ? accents[accent] : ink).map((c, k) => Math.round(c + (pale[k] - c) * dust))})`;
       for (let i = 0; i < N; i++) {
         if (hue[i] !== part) continue;
         const s = size[i]; if (s < 0.12) continue;
@@ -143,7 +145,7 @@
     const next = nearest();
     if (next && (next !== now || next.dataset.dots !== shape)) { now = next; gather(next); since = time; }
     if (!now) return;
-    const box = now.getBoundingClientRect(), away = box.bottom < -60 || box.top > H + 60 || shape === "window";
+    const box = now.getBoundingClientRect(), room = 60 + H * 0.14, away = box.bottom < -room || box.top > H + room || shape === "window";
     // Nothing to see for a while: rest.
     if (away && time - since > 2600) { if (!blank) { pen.setTransform(1, 0, 0, 1, 0, 0); pen.clearRect(0, 0, canvas.width, canvas.height); blank = true; } last = time; return; }
     blank = false;
@@ -164,7 +166,7 @@
   addEventListener("scroll", () => { if (calm.matches) still(); }, { passive: true });
   document.addEventListener("goch:shape", () => { if (calm.matches) still(); });
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { colours(); if (calm.matches) draw(); });
-  new MutationObserver(colours).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  new MutationObserver(() => { colours(); if (calm.matches) draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
   colours(); measure(); flock();
   if (calm.matches) still(); else requestAnimationFrame(frame);
