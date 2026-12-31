@@ -25,7 +25,7 @@ export default {
     zerre: {
       h2: "Zərrə proqramın içindədir",
       text: "Goch istənilən modellə işləyir və heç birinə bağlı deyil. İlk dəqiqədən cavab verə bilsin deyə Zərrə onunla birlikdə gəlir: öz kompüterinizdə, internetsiz işləyən Azərbaycan dili modeli.",
-      small: "Adı kimi kiçik modeldir. Daha çətin iş üçün mesaj sahəsində daha böyük model seçin.",
+      picture: "Zərrə azərbaycanca cümləni davam etdirir. Nöqtələr nəzərdən keçirdiyi beş sözə hər birinin ehtimalı qədər axır, sonra isə seçdiyi sözə çevrilir.",
     },
     window: {
       h2: "Necə görünür",
@@ -64,7 +64,7 @@ export default {
       { id: "undo", figure: "undo", name: "Geri qaytarma", text: "Dəyişdiyi hər faylın köhnə versiyası 30 gün saxlanır. Bir kliklə geri qayıdır." },
       { id: "privacy", figure: "laptop", name: "Məxfilik", text: "Proqramın öz modeli ilə yazdığınız heç nə bu kompüterdən çıxmır. Bulud siz açana qədər sönülüdür." },
       { id: "models", figure: "models", name: "Modellər", text: "Goch bir modelə bağlı deyil. İstənilən GGUF faylı, öz serveriniz və ya 19 bulud provayderi ilə işləyir." },
-      { id: "zerre", figure: "schwa", name: "Zərrə", text: "Proqramla birlikdə gələn model. Azərbaycan dilindədir, kompüterinizdə işləyir və internet istəmir." },
+      { id: "zerre", figure: "next", name: "Zərrə", text: "Proqramla birlikdə gələn model. Azərbaycan dilindədir, kompüterinizdə işləyir və internet istəmir." },
       { id: "beta", figure: "kid", name: "Beta", text: "Hələ böyüyür. Kiçik modellər tez-tez səhv edir, faktları yoxlayın. Təcili vəziyyətdə modeldən soruşmayın, təcili yardıma zəng edin." },
     ],
   },

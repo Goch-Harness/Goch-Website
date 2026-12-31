@@ -13,6 +13,7 @@
   --local: light-dark(#426b34, #69ac53);
   --found: light-dark(#a87b17, #d3a845);
   --tile: #c9281d;
+  --shine: light-dark(#d29a1c, #ffe6a3);
   --pale: light-dark(#e6edd3, #d3e0f7);
   --shade: light-dark(rgb(60 54 42 / .16), rgb(0 0 0 / .5));
   --gutter: max(5vw, 20px);
@@ -102,9 +103,28 @@ nav .theme { margin-right: -11px; }
 .bloom .spoken { max-width: 21em; text-wrap: pretty; padding-inline: 16px; color: light-dark(#dbe6c9, #bccbe6); opacity: clamp(0, (var(--lit) - .35) * 2, 1); }
 .bloom .spoken strong { color: #fff; }
 
-/* The dust of the view above gathers into the name: a zərrə is a particle. */
-.inside { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px clamp(24px, 5vw, 80px); align-items: center; padding-block: 90px; }
-.inside .dots { width: 100%; aspect-ratio: 1400 / 560; }
+/* Zərrə at work: the dust of the view above becomes its next word (static/next.js). */
+.inside { min-height: 100svh; display: grid; align-content: center; gap: 10px; padding-block: 90px 60px; }
+.stage { position: relative; height: clamp(440px, 66svh, 720px); }
+.stage .dots { position: absolute; inset: 0; }
+.next { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.figure .next { opacity: 0; transition: opacity .3s; }
+.figure [data-dots="next"] ~ .next { opacity: 1; transition: opacity .5s .2s; }
+.said { position: absolute; left: 0; top: 0; max-width: 100%; font-weight: 500; font-size: clamp(22px, 2.7vw, 38px); line-height: 1.22; letter-spacing: -.022em; text-wrap: balance; transition: opacity .4s; }
+.wide .said { top: 50%; max-width: 32%; translate: 0 -50%; }
+.said.gone { opacity: 0; }
+.said span { animation: said .7s; }
+.said i { display: inline-block; width: 0; height: 1em; vertical-align: -.12em; }
+@keyframes said { from { opacity: 0; } }
+.maybe { position: absolute; margin: 0; padding: 0; list-style: none; display: grid; align-content: space-between; justify-items: start; }
+.maybe li { display: flex; align-items: baseline; gap: .4em; white-space: nowrap; line-height: 1.05; letter-spacing: -.025em; opacity: 0; transition: opacity .25s; }
+.maybe.on li { opacity: 1; transition: opacity .7s var(--wait); }
+.maybe b { font-weight: 500; }
+.maybe span { font-size: max(.4em, 13px); letter-spacing: 0; color: var(--soft); font-variant-numeric: tabular-nums; }
+.low .said { font-size: 17px; }
+.gilt { position: absolute; z-index: -1; inset: 0 -6% -12%; opacity: .35; transition: opacity 1.2s; background: radial-gradient(50% 50%, rgb(196 154 58 / 0.3) 0%, rgb(196 154 58 / 0.287) 12.5%, rgb(196 154 58 / 0.253) 25%, rgb(196 154 58 / 0.205) 37.5%, rgb(196 154 58 / 0.15) 50%, rgb(196 154 58 / 0.095) 62.5%, rgb(196 154 58 / 0.047) 75%, rgb(196 154 58 / 0.013) 87.5%, rgb(196 154 58 / 0) 100%); }
+.wide .gilt { inset: -12% -8% -12% 30%; }
+[data-now="take"] .gilt { opacity: 1; }
 .window { padding-block: 90px 60px; display: grid; gap: 14px; }
 .window .tabs { margin-inline: -10px; }
 .screen { border-radius: 14px; overflow: hidden; box-shadow: 0 40px 90px -30px var(--shade), 0 0 0 1px var(--line); }
@@ -162,12 +182,12 @@ footer nav a { font-size: 15px; font-weight: 500; text-decoration: none; padding
 footer nav a:hover { text-decoration: underline; }
 
 @media (max-width: 860px) {
-  .hero, .ways, .inside { grid-template-columns: minmax(0, 1fr); }
+  .hero, .ways { grid-template-columns: minmax(0, 1fr); }
   .hero { align-content: end; gap: 20px; padding-top: 84px; }
   .hero .words, .hero .dots { grid-area: auto; }
   .hero .dots { height: min(44svh, 420px); align-self: end; }
   .hero .words { max-width: 600px; }
-  .ways, .inside { align-content: center; }
+  .ways { align-content: center; }
   /* Too narrow for soft sides: the green runs from edge to edge. */
   .glow { --down: transparent 0%, rgb(0 0 0 / .009) 3.4%, rgb(0 0 0 / .058) 6.8%, rgb(0 0 0 / .163) 10.2%, rgb(0 0 0 / .317) 13.6%, rgb(0 0 0 / .5) 17%, rgb(0 0 0 / .683) 20.4%, rgb(0 0 0 / .837) 23.8%, rgb(0 0 0 / .942) 27.2%, rgb(0 0 0 / .991) 30.6%, #000 34%, #000 66%, rgb(0 0 0 / .991) 69.4%, rgb(0 0 0 / .942) 72.8%, rgb(0 0 0 / .837) 76.2%, rgb(0 0 0 / .683) 79.6%, rgb(0 0 0 / .5) 83%, rgb(0 0 0 / .317) 86.4%, rgb(0 0 0 / .163) 89.8%, rgb(0 0 0 / .058) 93.2%, rgb(0 0 0 / .009) 96.6%, transparent 100%; -webkit-mask: linear-gradient(var(--down)); mask: linear-gradient(var(--down)); }
 }

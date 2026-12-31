@@ -15,9 +15,8 @@ HERE = pathlib.Path(__file__).parent
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 # name: (width, height, about how many dots)
 SHAPES = {"ram": (1400, 1400, 8600), "head": (1000, 1000, 1900), "word": (2056, 765, 5200), "steps": (860, 680, 3400),
-          "page": (780, 1000, 4000), "undo": (1000, 1000, 5400), "laptop": (1000, 780, 5200), "models": (1000, 1000, 4200), "kid": (1000, 1000, 5200),
-          "zerre": (1400, 560, 4600), "schwa": (1000, 1000, 3400)}
-MARKS = {"page": "found", "undo": "found", "laptop": "local", "zerre": "local", "schwa": "local"}  # the colour of the red parts
+          "page": (780, 1000, 4000), "undo": (1000, 1000, 5400), "laptop": (1000, 780, 5200), "models": (1000, 1000, 4200), "kid": (1000, 1000, 5200)}
+MARKS = {"page": "found", "undo": "found", "laptop": "local"}  # the colour of the red parts
 HEAD = re.sub(r"^[\s\S]*?<svg[^>]*>|</svg>\s*$", "", (HERE / "shapes/head.svg").read_text("utf8"))
 head = lambda m: f'<g transform="translate({m[1]} {m[2]}) scale({int(m[3]) / 1000})" color="{"#f00" if m[4] else "#000"}">{HEAD}</g>'
 random.seed(7)

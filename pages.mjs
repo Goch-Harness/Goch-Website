@@ -12,6 +12,8 @@ const logo = `<svg class="tile" viewBox="0 0 1000 1000" aria-hidden="true"><rect
 const theme = (t) => `<button type="button" class="theme" aria-label="${esc(t.nav.theme)}"><svg class="day" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.4A8.3 8.3 0 0 1 9.6 4 8.3 8.3 0 1 0 20 14.4Z"/></svg><svg class="night" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4"/></svg></button>`;
 /** Where the dots of static/field.js gather. */
 const dots = (shape, cls = "") => `<div class="dots ${cls}" data-dots="${shape}" aria-hidden="true"></div>`;
+/** Zərrə choosing its next word: static/next.js plays it. Without scripts a finished sentence stands there. */
+const next = (t) => `<div class="next" role="img" aria-label="${esc(t.home.zerre.picture)}"><div class="gilt"></div><p class="said" lang="az" aria-hidden="true">Bakı şəhəri Xəzər dənizinin sahilində yerləşir.</p><ul class="maybe" lang="az" aria-hidden="true"></ul></div>`;
 const rows = (list) => `<dl class="rows">${each(list, ([name, text]) => `<div><dt>${esc(name)}</dt><dd>${esc(text)}</dd></div>`)}</dl>`;
 const spoken = (parts, tag) => `<${tag} class="spoken">${parts.map(([bright, text]) => (bright ? `<strong>${esc(text)}</strong>` : `<span>${esc(text)}</span>`)).join(" ")}</${tag}>`;
 
@@ -64,7 +66,9 @@ ${body}
 </footer>` : ""}
 <script src="${root}static/dots.js" defer></script>
 <script src="${root}static/field.js" defer></script>
-<script src="${root}static/page.js" defer></script>
+<script src="${root}static/page.js" defer></script>${page === "download" ? "" : `
+<script src="${root}static/said.js" defer></script>
+<script src="${root}static/next.js" defer></script>`}
 </body>
 </html>
 `;
@@ -105,11 +109,13 @@ ${spoken(h.bloom, "p")}
 </section>
 
 <section class="inside">
-${dots("zerre")}
 <div class="words">
 <h2>${esc(h.zerre.h2)}</h2>
 <p>${esc(h.zerre.text)}</p>
-<p class="small">${esc(h.zerre.small)}</p>
+</div>
+<div class="stage">
+${dots("next")}
+${next(t)}
 </div>
 </section>
 
@@ -153,7 +159,7 @@ ${each(i.topics, (s, n) => `<div class="topic${n ? "" : " on"}" id="${s.id}">
 <div class="fold" id="about-${s.id}"><p>${esc(s.text)}</p></div>
 </div>`)}
 </div>
-<div class="figure">${dots("window")}<div class="shot">${picture("day", "light")}${picture("night", "dark")}</div></div>`;
+<div class="figure">${dots("window")}<div class="shot">${picture("day", "light")}${picture("night", "dark")}</div>${next(t)}</div>`;
 }
 
 function download(t, site) {

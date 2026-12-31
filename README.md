@@ -20,6 +20,8 @@ Open `dist/index.html` to look at it.
 | `static/site.css` | The look, in light and dark. Without scripts, `static/plain.css` shows all of Info and Download at once |
 | `static/field.js` | The dots that gather into shapes. With less motion asked for, the shapes stand still |
 | `static/dots.js` | The shapes as dots, made by `python tools/dots.py` from the drawings in `tools/shapes` |
+| `static/next.js` | Zərrə choosing its next word: the dots part towards five words, as many to each as its chance, and become the one it takes |
+| `static/said.js` | The words and chances for that, measured on Zərrə itself with `python tools/next.py` |
 | `static/theme.js` | The light and dark switch. The site follows the computer until you choose; the choice stays in your browser |
 | `static/page.js` | The message box you can try, the tabs, the words on Info, the moment of colour on Home |
 | `static/img` | Pictures of the real window, with real answers |

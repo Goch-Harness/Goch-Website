@@ -3,3 +3,5 @@
 .fold { grid-template-rows: 1fr !important; }
 .download .turns { gap: 20px; }
 .theme { display: none; }
+.stage { height: auto; min-height: 96px; }
+.gilt { display: none; }

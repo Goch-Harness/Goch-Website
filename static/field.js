@@ -37,11 +37,53 @@
 
   const rgb = (el) => getComputedStyle(el).color.match(/[\d.]+/g).slice(0, 3).map(Number);
   const colours = () => { const probe = document.createElement("i"); document.body.append(probe);
-    probe.style.color = "var(--ink)"; ink = rgb(probe); probe.style.color = "var(--pale)"; pale = rgb(probe); for (const name of ["tile", "found", "local"]) { probe.style.color = `var(--${name})`; accents[name] = rgb(probe); } probe.remove(); };
+    probe.style.color = "var(--ink)"; ink = rgb(probe); probe.style.color = "var(--pale)"; pale = rgb(probe); for (const name of ["tile", "found", "local", "shine"]) { probe.style.color = `var(--${name})`; accents[name] = rgb(probe); } probe.remove(); };
+
+  /** Zərrə's next word (static/next.js): dots run from the end of its sentence to the words it considers. */
+  const lane = new Int8Array(N), side = new Float32Array(N), went = new Float32Array(N);
+  let plan = null, turn, gx = 0, gy = 0, fade = 1;
+  for (let i = 0; i < N; i++) side[i] = (rnd() + rnd() + rnd()) / 1.5 - 1;
+  // A table of sines: this is asked for tens of thousands of times a frame.
+  const SINES = Float32Array.from({ length: 2048 }, (_, i) => Math.sin(i / 2048 * 2 * Math.PI)), wave = (x) => SINES[(x * 325.9493) & 2047];
+  function run(i, time) {
+    const [x0, y0] = plan.from, s = seed[i], u = ((i * 0.7548776662) % 1 + time * (0.00011 + s * 0.00008)) % 1, e = plan.ends[lane[i]], back = 1 - u;
+    fade = Math.min(1, u * 9) * Math.min(1, back * (e ? 14 : 3));
+    if (e) {
+      const dx = e.x - x0, a = 3 * back * back * u, b = 3 * back * u * u, c = u * u * u;
+      // A ribbon that turns as it goes, as wide in its middle as the word is likely.
+      const bow = 4 * u * back, wide = (4 + (e.h - 4) * u * u + bow * (9 + e.share * 105)) * (0.62 + 0.38 * wave(u * 7 - time * 0.0013 + lane[i] * 2.1)), sway = wave(u * 5 - time * 0.0009 + lane[i] * 1.7) * bow * 15;
+      gx = x0 + dx * (a * 0.3 + b * 0.46 + c); gy = y0 * (back * back * back + a) + e.y * (b + c) + side[i] * wide + sway + wave(u * 15 + time * 0.002 + s * 40) * 3;
+    } else {
+      // What the five words leave over: dust that goes nowhere in particular.
+      gx = x0 + (plan.W * 1.06 - x0) * u; gy = y0 + ((plan.H + plan.under) / 2 - y0) * u + side[i] * (plan.H - plan.under) * 0.62 * Math.sqrt(u) + wave(u * 5 + time * 0.0006 + s * 30) * 26;
+    }
+    // At the end of its way a dot begins again.
+    const again = u < went[i]; went[i] = u; return again;
+  }
 
   /** Where each dot belongs, from the corner of its figure. */
   function gather(figure) {
-    const box = figure.getBoundingClientRect(); shape = figure.dataset.dots;
+    const box = figure.getBoundingClientRect(); shape = figure.dataset.dots; turn = figure.turn; plan = shape === "next" ? figure.plan : null;
+    if (plan?.kind === "weigh") {
+      accent = "found";
+      let sum = 0; const upto = plan.ends.map((e) => (sum += e.share)), dot = W < 700 ? 0.66 : 1;
+      for (let i = 0; i < N; i++) {
+        const r = (i * 0.618034) % 1; lane[i] = upto.findIndex((u) => r < u); const e = plan.ends[lane[i]];
+        hue[i] = e?.best || (!e && i % 9 === 0) ? (i % 8 ? 1 : 2) : 0; ts[i] = e ? dot * (0.7 + seed[i] * 0.6) * (i % 41 ? 1 : 1.7) : dot * (0.35 + seed[i] * 0.5); wait[i] = seed[i] * 0.35;
+        went[i] = 0; run(i, performance.now()); tx[i] = gx; ty[i] = gy;
+        if (calm.matches) ts[i] *= fade;
+      }
+      return;
+    }
+    if (plan) {
+      accent = "found"; const { shape: d, w, x, y } = plan, dot = Math.max(0.6, d.cell * w * 0.29);
+      for (let i = 0; i < N; i++) {
+        const k = i % d.n, loose = i >= d.n, far = loose ? 30 + seed[i] * seed[i] * W * 0.16 : 0, way = i * 2.399963;
+        tx[i] = x + d.x[k] * w + Math.cos(way) * far; ty[i] = y + d.y[k] * w + Math.sin(way) * far * 0.7;
+        hue[i] = i % 7 ? 1 : 2; ts[i] = loose ? 0.35 + ((i * 0.31) % 1) * 0.55 : dot * (0.82 + seed[i] * 0.36); wait[i] = seed[i] * 0.3;
+      }
+      return;
+    }
     const loose = shape === "dust";
     if (loose) {
       // Everywhere but over the words, a little past the section, and smaller towards both ends.
@@ -98,9 +140,9 @@
 
   function draw(ox, oy) {
     pen.setTransform(scale, 0, 0, scale, 0, 0); pen.clearRect(0, 0, W, H);
-    // One dot in fourteen is red, or a part of the drawing has a colour of its own; over the green or the blue they all turn pale.
-    for (const part of [0, 1]) {
-      pen.fillStyle = `rgb(${(part ? accents[accent] : ink).map((c, k) => Math.round(c + (pale[k] - c) * dust))})`;
+    // One dot in fourteen is red, or a part of the drawing has a colour of its own, or a word shines in two golds; over the green or the blue they all turn pale.
+    for (const part of [0, 1, 2]) {
+      pen.fillStyle = `rgb(${(part === 2 ? accents.shine : part ? accents[accent] : ink).map((c, k) => Math.round(c + (pale[k] - c) * dust))})`;
       for (let i = 0; i < N; i++) {
         if (hue[i] !== part) continue;
         const s = size[i]; if (s < 0.12) continue;
@@ -111,11 +153,17 @@
   }
 
   function step(time, box) {
-    const age = (time - since) / 1000, stream = Math.max(0, 1 - age / 1.3), loose = shape === "dust", ox = box.left, oy = box.top;
+    const age = (time - since) / 1000, stream = Math.max(0, 1 - age / 1.3), loose = shape === "dust", live = plan?.kind === "weigh", ox = box.left, oy = box.top;
     for (let i = 0; i < N; i++) {
-      const s = seed[i]; let gx = ox + tx[i], gy = oy + ty[i];
-      if (loose) { gx += Math.sin(time * 0.00021 + s * 40) * 34; gy += Math.cos(time * 0.00017 + s * 60) * 34; }
-      else { const b = Math.sin(time * 0.0011 + tx[i] * 0.02 + ty[i] * 0.013); gx += b * 0.7; gy += b * 0.5; }
+      const s = seed[i];
+      if (live) {
+        const again = run(i, time); gx += ox; gy += oy;
+        if (again) { px[i] = gx; py[i] = gy; vx[i] = vy[i] = 0; size[i] = 0; }
+      } else {
+        gx = ox + tx[i]; gy = oy + ty[i];
+        if (loose) { gx += Math.sin(time * 0.00021 + s * 40) * 34; gy += Math.cos(time * 0.00017 + s * 60) * 34; }
+        else { const b = Math.sin(time * 0.0011 + tx[i] * 0.02 + ty[i] * 0.013); gx += b * 0.7; gy += b * 0.5; }
+      }
       const pull = age > wait[i] ? 0.021 + s * 0.02 : 0.0016;
       let ax = (gx - px[i]) * pull, ay = (gy - py[i]) * pull;
       if (stream > 0) { ax += Math.sin(py[i] * 0.008 + time * 0.0016 + s) * 0.62 * stream; ay += Math.cos(px[i] * 0.007 - time * 0.0013 + s * 2) * 0.62 * stream; }
@@ -123,7 +171,7 @@
       if (m < 8100 && m > 1) { const f = (1 - m / 8100) * 1.5 / Math.sqrt(m); ax += mx * f; ay += my * f; }
       vx[i] = (vx[i] + ax) * 0.8; vy[i] = (vy[i] + ay) * 0.8;
       px[i] += vx[i]; py[i] += vy[i];
-      size[i] += (ts[i] - size[i]) * 0.055;
+      size[i] += ((live ? ts[i] * fade : ts[i]) - size[i]) * (live ? 0.12 : 0.055);
     }
     dust += ((loose ? 1 : 0) - dust) * 0.06;
   }
@@ -143,7 +191,7 @@
     const moved = scrollY - top; top = scrollY;
     if (moved) for (let i = 0; i < N; i++) py[i] -= moved;
     const next = nearest();
-    if (next && (next !== now || next.dataset.dots !== shape)) { now = next; gather(next); since = time; }
+    if (next && (next !== now || next.dataset.dots !== shape || next.turn !== turn)) { now = next; gather(next); since = time; }
     if (!now) return;
     const box = now.getBoundingClientRect(), room = 60 + H * 0.14, away = box.bottom < -room || box.top > H + room || shape === "window";
     // Nothing to see for a while: rest.

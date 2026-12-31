@@ -25,7 +25,7 @@ export default {
     zerre: {
       h2: "Zərrə comes inside",
       text: "Goch works with any model and is built around none. So that it can answer from the first minute, Zərrə comes with it: an Azerbaijani model that runs on your own computer, without the internet.",
-      small: "The name means a particle, and it is a small model. For harder work, choose a larger one in the message box.",
+      picture: "Zərrə continues a sentence in Azerbaijani. Dots flow to the five words it considers, as many as each word’s chance, and then become the word it takes.",
     },
     window: {
       h2: "What it looks like",
@@ -64,7 +64,7 @@ export default {
       { id: "undo", figure: "undo", name: "Undo", text: "The old version of every file it changes is kept for 30 days. One click brings it back." },
       { id: "privacy", figure: "laptop", name: "Privacy", text: "With the built-in model, nothing you write leaves this computer. The cloud is off until you turn it on." },
       { id: "models", figure: "models", name: "Models", text: "Goch is not built around one model. Use any GGUF file, your own server or 19 cloud providers." },
-      { id: "zerre", figure: "schwa", name: "Zərrə", text: "The model that comes inside. It is Azerbaijani, runs on your computer and needs no internet." },
+      { id: "zerre", figure: "next", name: "Zərrə", text: "The model that comes inside. It is Azerbaijani, runs on your computer and needs no internet." },
       { id: "beta", figure: "kid", name: "Beta", text: "Still growing. Small models are often wrong, so check the facts. In an emergency call for help, do not ask the model." },
     ],
   },
