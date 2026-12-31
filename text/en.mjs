@@ -1,17 +1,55 @@
 export default {
   lang: "en", other: { lang: "az", label: "AZ", name: "Azərbaycanca" },
   nav: { info: "Info", download: "Download", skip: "Skip to the text" },
+  footer: {
+    note: "Goch is an early beta.",
+    credit: "The offline encyclopedia is Azerbaijani Wikipedia, November 2023, CC BY-SA 3.0. Text is set in Inter and the name in Almendra, both under the SIL Open Font License.",
+  },
   home: {
     title: "Goch",
     description: "Goch is a desktop agent app that works in your folders with any model, and comes with one that runs offline on your own computer.",
     h1: "An agent that works on your own computer",
+    lead: "Open a folder and write what you need. Goch reads the files, does the work and names its sources. A model comes inside, so it runs without an account or the internet.",
+    get: "Download", more: "What it can do",
     system: (v) => `Beta ${v} for Windows 11`,
-    send: "Send:",
-    messages: [
-      { id: "ask", figure: "page", say: "When does the lease end?", answer: "The lease ends on 1 March 2027.", source: "lease.md, lines 1–9" },
-      { id: "plan", figure: "steps", say: "@plan Sort the invoices by month", answer: "It writes the steps first. Nothing changes until you say yes." },
-      { id: "swarm", figure: "swarm", say: "@swarm Compare the four offers", answer: "Up to four agents share the job. You get one answer." },
+    box: {
+      h2: "One message box for every job",
+      text: "The model decides whether to answer, use its tools or call in more agents. To decide yourself, put one word in the message.",
+      label: "Try a way of working",
+      ways: [
+        { id: "ask", shape: "head", tab: "Just write", say: "When does the lease end?", does: "Goch searches the folder, answers, and names the file and the lines it used." },
+        { id: "plan", shape: "steps", tab: "@plan", say: "Sort the invoices by month", does: "It reads first, writes numbered steps, and changes nothing until you say so." },
+        { id: "swarm", shape: "swarm", tab: "@swarm", say: "Compare the four offers in this folder", does: "It splits the job between up to four agents and writes one answer from their reports." },
+      ],
+    },
+    bloom: [
+      [0, "Your files stay in their folder and your conversations on your disk."],
+      [1, "With the model that comes inside, nothing you write leaves this computer."],
+      [0, "Cloud models, web search and connected services stay off until you turn them on."],
     ],
+    window: {
+      h2: "What it looks like",
+      text: "Real answers from Zərrə, the model that comes inside, on a laptop with an RTX 4050.",
+      label: "Pictures of the window",
+      shots: [
+        { id: "ask", tab: "Ask about a file", alt: "Goch answers when a lease ends and how much the deposit is, and names the file lease.md as its source." },
+        { id: "write", tab: "Have a file written", alt: "Goch has written a letter to a landlord and saved it as letter.md, with a button to open it." },
+        { id: "models", tab: "Change the model", alt: "The model selector: Zərrə with its thinking levels, and other open models to download." },
+      ],
+    },
+    models: [
+      [0, "Works with"], [1, "Zərrə,"], [0, "which comes inside, any"], [1, "GGUF file,"], [0, "your own"],
+      [1, "Ollama, LM Studio, vLLM"], [0, "or"], [1, "llama.cpp"], [0, "server, and"],
+      [1, "OpenAI, Anthropic, Gemini, DeepSeek, OpenRouter, xAI, Mistral, Groq"], [0, "and 11 more providers, with your own key."],
+    ],
+    rows: [
+      ["Every change can be undone", "Goch keeps the version of a file from before each change for 30 days. One click puts the files back to how they were before a message."],
+      ["Facts without the internet", "131,651 articles of Azerbaijani Wikipedia come with the app. Under the answer stands the article it came from."],
+      ["Agents you describe yourself", "An agent is a short text file: its name, its job, its tools. Give it a task with @name and watch who works and who waits."],
+      ["The services you already use", "Notion, Google Workspace, Slack, Linear, Figma, GitHub and others, 46 in all, through their makers’ own connections. Goch asks before each use."],
+      ["Azerbaijani first, English too", "The whole window is in both languages. Goch is qoç, the Azerbaijani word for ram."],
+    ],
+    end: { h2: "Try it on one of your folders", text: "Goch comes with its model, its encyclopedia and its engine. There is nothing else to set up." },
   },
   info: {
     title: "What Goch is",

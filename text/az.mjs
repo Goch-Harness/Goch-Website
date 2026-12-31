@@ -1,17 +1,55 @@
 export default {
   lang: "az", other: { lang: "en", label: "EN", name: "English" },
   nav: { info: "Məlumat", download: "Yüklə", skip: "Mətnə keç" },
+  footer: {
+    note: "Goch erkən beta versiyadır.",
+    credit: "Oflayn ensiklopediya Azərbaycanca Vikipediyadır, noyabr 2023, CC BY-SA 3.0. Mətn Inter, ad isə Almendra şrifti ilə yazılıb, hər ikisi SIL Open Font License ilə yayılır.",
+  },
   home: {
     title: "Goch",
     description: "Goch qovluqlarınızda istənilən modellə işləyən masaüstü agent proqramıdır. İçində kompüterinizdə internetsiz işləyən bir model də var.",
     h1: "Öz kompüterinizdə işləyən agent",
+    lead: "Qovluq açın və nə lazım olduğunu yazın. Goch faylları oxuyur, işi görür və mənbələrini göstərir. Model proqramın içindədir, ona görə hesab və internet lazım deyil.",
+    get: "Yüklə", more: "Nə edə bilir",
     system: (v) => `Windows 11 üçün beta ${v}`,
-    send: "Göndər:",
-    messages: [
-      { id: "ask", figure: "page", say: "Müqavilə nə vaxt bitir?", answer: "Müqavilə 1 mart 2027-ci il tarixində bitir.", source: "icare.md" },
-      { id: "plan", figure: "steps", say: "@plan Fakturaları aylara görə sırala", answer: "Əvvəlcə addımları yazır. Siz razılıq verməyincə heç nə dəyişmir." },
-      { id: "swarm", figure: "swarm", say: "@swarm Dörd təklifi müqayisə et", answer: "İşi ən çoxu dörd agent bölüşür. Siz bir cavab alırsınız." },
+    box: {
+      h2: "Hər iş üçün bir mesaj sahəsi",
+      text: "Cavab vermək, alətlərdən istifadə etmək və ya başqa agentləri çağırmaq: buna model özü qərar verir. Özünüz seçmək istəsəniz, mesaja bir söz yazın.",
+      label: "İş üsulunu sınayın",
+      ways: [
+        { id: "ask", shape: "head", tab: "Sadəcə yazın", say: "Müqavilə nə vaxt bitir?", does: "Goch qovluqda axtarır, cavab verir, istifadə etdiyi faylı və sətirləri göstərir." },
+        { id: "plan", shape: "steps", tab: "@plan", say: "Fakturaları aylara görə sırala", does: "Əvvəlcə oxuyur, addımları nömrələyib yazır və siz razılıq verməyincə heç nəyi dəyişmir." },
+        { id: "swarm", shape: "swarm", tab: "@swarm", say: "Bu qovluqdakı dörd təklifi müqayisə et", does: "İşi ən çoxu dörd agent arasında bölür və onların hesabatlarından bir cavab yazır." },
+      ],
+    },
+    bloom: [
+      [0, "Fayllarınız öz qovluğunda, söhbətləriniz öz diskinizdə qalır."],
+      [1, "Proqramın içindəki modellə yazdığınız heç nə bu kompüterdən çıxmır."],
+      [0, "Bulud modelləri, internet axtarışı və bağlantılar siz açana qədər sönülüdür."],
     ],
+    window: {
+      h2: "Necə görünür",
+      text: "Proqramın içindəki model olan Zərrənin RTX 4050 kartlı noutbukda verdiyi real cavablar.",
+      label: "Pəncərənin şəkilləri",
+      shots: [
+        { id: "ask", tab: "Fayl haqqında soruşun", alt: "Goch icarə haqqını və müqavilənin bitmə tarixini icare.md faylından oxuyub yazır." },
+        { id: "write", tab: "Fayl yazdırın", alt: "Goch ev sahibinə məktub yazıb və onu mektub.md kimi saxlayıb. Yanında açmaq düyməsi var." },
+        { id: "models", tab: "Modeli dəyişin", alt: "Model seçimi: düşünmə səviyyələri ilə Zərrə və endirilə bilən başqa açıq modellər." },
+      ],
+    },
+    models: [
+      [0, "Proqramın içindəki"], [1, "Zərrə,"], [0, "istənilən"], [1, "GGUF faylı,"], [0, "öz"],
+      [1, "Ollama, LM Studio, vLLM"], [0, "və ya"], [1, "llama.cpp"], [0, "serveriniz, öz açarınızla isə"],
+      [1, "OpenAI, Anthropic, Gemini, DeepSeek, OpenRouter, xAI, Mistral, Groq"], [0, "və daha 11 provayderlə işləyir."],
+    ],
+    rows: [
+      ["Hər dəyişikliyi geri almaq olur", "Goch faylın hər dəyişiklikdən əvvəlki halını 30 gün saxlayır. Bir kliklə fayllar mesajdan əvvəlki vəziyyətinə qayıdır."],
+      ["İnternetsiz faktlar", "Azərbaycanca Vikipediyanın 131 651 məqaləsi proqramla birlikdə gəlir. Cavabın altında hansı məqalədən götürüldüyü yazılır."],
+      ["Özünüzün təsvir etdiyi agentlər", "Agent qısa bir mətn faylıdır: adı, işi, alətləri. Ona @ad ilə tapşırıq verin, kimin işlədiyini və kimin gözlədiyini görün."],
+      ["Onsuz da istifadə etdiyiniz xidmətlər", "Notion, Google Workspace, Slack, Linear, Figma, GitHub və başqaları, cəmi 46 xidmət, öz istehsalçılarının bağlantıları ilə. Goch hər istifadədən əvvəl soruşur."],
+      ["Əvvəlcə azərbaycanca, həm də ingiliscə", "Bütün pəncərə hər iki dildədir. Goch elə qoç deməkdir."],
+    ],
+    end: { h2: "Bir qovluğunuzda sınayın", text: "Goch modeli, ensiklopediyası və mühərriki ilə birlikdə gəlir. Başqa heç nə qurmaq lazım deyil." },
   },
   info: {
     title: "Goch nədir",

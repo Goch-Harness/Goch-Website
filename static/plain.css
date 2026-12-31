@@ -1,7 +1,4 @@
-/* Without scripts everything is simply there, one under the other. */
-main { min-height: 0 !important; }
+/* Without scripts, Info and Download simply show everything. */
 .turn, .fold { opacity: 1 !important; visibility: visible !important; grid-area: auto !important; }
 .fold { grid-template-rows: 1fr !important; }
-.home .turns { gap: 32px; }
-.shot { clip-path: none !important; }
-.box, .tabs { display: none !important; }
+.download .turns { gap: 20px; }
