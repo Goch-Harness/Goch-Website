@@ -1,11 +1,21 @@
 {
-  "url": "",
+  "url": "https://goch-harness.vercel.app",
   "version": "0.4",
   "released": false,
   "files": {
     "windows": [
-      { "name": "Goch_0.4.0_x64-setup.exe", "url": "", "bytes": 0, "sha256": "" },
-      { "name": "Goch_0.4.0_x64_en-US.msi", "url": "", "bytes": 0, "sha256": "" }
+      {
+        "name": "Goch_0.4.0_x64-setup.exe",
+        "url": "",
+        "bytes": 0,
+        "sha256": ""
+      },
+      {
+        "name": "Goch_0.4.0_x64_en-US.msi",
+        "url": "",
+        "bytes": 0,
+        "sha256": ""
+      }
     ],
     "macos": [],
     "linux": []

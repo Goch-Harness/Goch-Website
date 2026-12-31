@@ -1,7 +1,7 @@
 # Goch website
 
 The website of Goch, a desktop agent app that works in your folders with any
-model. Three pages, Home, Info and Download, in English and Azerbaijani.
+model: https://goch-harness.vercel.app. Three pages, Home, Info and Download, in English and Azerbaijani.
 
 ```
 node build.mjs
@@ -26,6 +26,10 @@ Open `dist/index.html` to look at it.
 In `site.json`, give each file its `url`, its size in `bytes` and its `sha256`,
 and set `released` to `true`. The Download page then shows the button, the sizes
 and the checksums. The build refuses a released site with a missing address, size or checksum.
+
+## Publishing
+
+`vercel deploy --prod` builds the site and puts it online.
 
 ## Credits
 
