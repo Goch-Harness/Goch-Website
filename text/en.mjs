@@ -1,6 +1,6 @@
 export default {
   lang: "en", other: { lang: "az", label: "AZ", name: "Azərbaycanca" },
-  nav: { pages: "Pages", home: "Home", info: "Info", download: "Download", skip: "Skip to the text", theme: "Switch between light and dark" },
+  nav: { info: "Info", download: "Download", skip: "Skip to the text", theme: "Switch between light and dark" },
   home: {
     title: "Goch",
     description: "Goch is a desktop agent app that works in your folders with any model, and comes with one that runs offline on your own computer.",

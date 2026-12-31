@@ -1,6 +1,6 @@
 export default {
   lang: "az", other: { lang: "en", label: "EN", name: "English" },
-  nav: { pages: "Səhifələr", home: "Ana səhifə", info: "Məlumat", download: "Yüklə", skip: "Mətnə keç", theme: "İşıqlı və ya tünd görünüşə keç" },
+  nav: { info: "Məlumat", download: "Yüklə", skip: "Mətnə keç", theme: "İşıqlı və ya tünd görünüşə keç" },
   home: {
     title: "Goch",
     description: "Goch qovluqlarınızda istənilən modellə işləyən masaüstü agent proqramıdır. İçində kompüterinizdə internetsiz işləyən bir model də var.",

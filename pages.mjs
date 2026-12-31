@@ -50,13 +50,11 @@ function layout(t, page, site, body) {
 <canvas id="field" aria-hidden="true"></canvas>
 <header class="top">
 <a class="logo" href="index.html">${logo}</a>
-<nav aria-label="${esc(t.nav.pages)}">
-${each(["home", "info", "download"], (id) => `<a class="to-${id}" href="${id === "home" ? "index" : id}.html"${id === page ? ' aria-current="page"' : ""}>${esc(t.nav[id])}</a>`)}
-</nav>
-<div class="set">
+<nav>
+${each(["info", "download"], (id) => `<a href="${id}.html"${id === page ? ' aria-current="page"' : ""}>${esc(t.nav[id])}</a>`)}
 <a href="${other}${file}" lang="${t.other.lang}" hreflang="${t.other.lang}" aria-label="${t.other.name}">${t.other.label}</a>
 ${theme(t)}
-</div>
+</nav>
 </header>
 <main id="text">
 ${body}
