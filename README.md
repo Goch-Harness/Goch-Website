@@ -17,10 +17,18 @@ Open `dist/index.html` to look at it.
 | `text/en.mjs`, `text/az.mjs` | Every word of the site. The build stops if one language has something that the other lacks |
 | `pages.mjs` | The HTML of the three pages |
 | `site.json` | The version, the site's address and the download files |
-| `static/site.css` | The look, in light and dark |
-| `static/field.js` | The dots that gather into shapes. With less motion asked for, the shapes stand still |
-| `static/dots.js` | The shapes as dots, made by `python tools/dots.py` from the drawings in `tools/shapes` |
+| `static/site.css` | The look, in light and dark. Without scripts, `static/plain.css` shows everything at once |
+| `static/page.js` | What changes in place: messages on Home, words on Info, systems on Download |
+| `static/print.js` | Prints the figures in typed characters, like the ram on the start screen of the app |
+| `static/figures.js` | The figures as characters, made by `python tools/figures.py` from the drawings in `tools/shapes` |
 | `static/img` | Pictures of the real window, with real answers |
+
+## Rules of the look
+
+- Every page is one screen. Nothing scrolls; things change in place.
+- One idea at a time, in one or two short sentences.
+- The colours are the app's. Red belongs to the logo alone; what stays on your
+  computer is moss green, and what was found is sulfur yellow.
 
 ## Opening the downloads
 
@@ -36,4 +44,5 @@ and the checksums. The build refuses a released site with a missing address, siz
 
 Text is set in [Inter](https://github.com/rsms/inter) (SIL Open Font License,
 `static/fonts/OFL.txt`). The name is drawn in Almendra Bold by Ana Sanfelippo
-(SIL Open Font License).
+(SIL Open Font License). The offline encyclopedia that comes with the app is
+Azerbaijani Wikipedia, November 2023, CC BY-SA 3.0.

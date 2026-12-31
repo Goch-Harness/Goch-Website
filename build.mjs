@@ -15,14 +15,11 @@ function same(a, b, at = "text") {
   if (!a || typeof a !== "object") return;
   for (const key of new Set([...Object.keys(a), ...Object.keys(b)])) {
     if (!(key in a) || !(key in b)) throw new Error(`${at}.${key} is only in one language`);
-    if (key !== "id" && key !== "shape") same(a[key], b[key], `${at}.${key}`);
+    if (key !== "id" && key !== "figure") same(a[key], b[key], `${at}.${key}`);
     else if (a[key] !== b[key]) throw new Error(`${at}.${key} differs`);
   }
 }
-// The list of models reads differently in each language; its names are checked instead.
-const names = (t) => t.home.models.filter(([bright]) => bright).map(([, text]) => text.replace(/[^\p{L}\d., ]/gu, "").split(/[ ,]+/)[0]).join();
-if (names(en) !== names(az)) throw new Error("home.models names other models in the two languages");
-same({ ...en, home: { ...en.home, models: [] } }, { ...az, home: { ...az.home, models: [] } });
+same(en, az);
 
 /** A released site must not have a dead download button. */
 if (site.released) {
