@@ -64,10 +64,10 @@ ${body}
 <footer>
 <div><a class="logo" href="index.html">${logo}</a><nav><a href="info.html">${esc(t.nav.info)}</a><a href="download.html">${esc(t.nav.download)}</a><a href="${other}${file}" lang="${t.other.lang}">${t.other.name}</a>${theme(t)}</nav></div>
 </footer>` : ""}
-<script src="${root}static/dots.js" defer></script>
+<script src="${root}static/dots.js" defer></script>${page === "download" ? `
+<script src="${root}static/goats.js" defer></script>` : ""}
 <script src="${root}static/field.js" defer></script>
-<script src="${root}static/page.js" defer></script>${page === "download" ? `
-<script src="${root}static/goats.js" defer></script>` : `
+<script src="${root}static/page.js" defer></script>${page === "download" ? "" : `
 <script src="${root}static/said.js" defer></script>
 <script src="${root}static/next.js" defer></script>`}
 </body>
@@ -182,7 +182,7 @@ ${each(d.systems, (s, i) => `<button type="button" role="tab" id="tab-${s.id}" a
 ${each(d.systems, (s, i) => `<div class="turn${i ? "" : " on"}" role="tabpanel" id="os-${s.id}" aria-labelledby="tab-${s.id}">${open(s) ? `<p>${esc(s.text)}</p><p>${esc(s.open)}</p>${files(site.files[s.id])}` : `<p>${esc(d.tba)}</p>`}</div>`)}
 </div>
 </div>
-<div class="figure"><div class="dots" data-dots="head" data-then="range" aria-hidden="true"></div></div>`;
+<div class="figure"><div class="dots" data-dots="range" aria-hidden="true"></div></div>`;
 }
 
 export const PAGES = { home, info, download };

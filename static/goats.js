@@ -62,15 +62,11 @@
       face: [[446, 158, 556, 190, 646, 296, 706, 424, 760, 540, 752, 660, 660, 790, 480, 820, 344, 772, 306, 690, 300, 600, 292, 510, 320, 330], [452, 158, 392, 156, 338, 176, 290, 218, 244, 274, 200, 332, 162, 380, 138, 414, 128, 446, 136, 478, 160, 500, 196, 506, 232, 498, 280, 492, 340, 498, 404, 474, 462, 396, 490, 270]],
       mane: [[[300, 500, 296, 580, 304, 680, 342, 770, 420, 822, 520, 836], 62, 118, 80], [[700, 420, 744, 510, 772, 566], 34, 40, 50]],
       horn: { x: 496, y: 292, from: 194, to: 78, start: 219, sweep: 439, root: 142, tip: 6, rings: 21, last: 0.86, slim: 0.72 }, eye: [300, 292, 11] },
-    young: { ...BUCK,
+    goat: { ...BUCK,
       wool: [[[1080, 958, 940, 976, 780, 1014, 620, 1034, 500, 1008], 54, 74, 94], [[1430, 800, 1416, 890, 1372, 976, 1300, 1008], 34, 62, 92]],
       face: [[424, 172, 506, 222, 590, 326, 668, 446, 744, 536, 744, 650, 650, 780, 500, 810, 368, 762, 330, 690, 318, 600, 300, 500, 326, 330], [452, 170, 396, 162, 344, 178, 296, 216, 250, 270, 206, 330, 168, 380, 146, 414, 136, 446, 144, 474, 168, 494, 202, 498, 236, 488, 284, 480, 344, 484, 404, 456, 456, 380, 480, 270], [214, 484, 196, 540, 204, 600, 232, 650, 246, 596, 268, 540, 276, 482]],
       mane: [[[304, 500, 316, 600, 334, 700, 380, 780, 470, 818], 50, 112, 84]],
       ear: [440, 246, 504, 222, 584, 232, 650, 270, 586, 294, 484, 300], horn: { x: 640, y: 326, from: 306, to: 268, start: 209, sweep: 112, root: 96, tip: 6, rings: 13, last: 0.84 }, eye: [306, 290, 11] },
-    kid: { body: [382, 700, 404, 622, 460, 540, 570, 474, 680, 482, 780, 536, 890, 560, 1010, 554, 1108, 572, 1176, 636, 1202, 734, 1182, 834, 1110, 886, 1020, 866, 900, 848, 760, 868, 620, 892, 520, 876, 440, 816], tail: [1130, 606, 1166, 560, 1206, 534, 1236, 552, 1226, 606, 1184, 660],
-      wool: [[[1010, 858, 900, 846, 760, 866, 600, 892, 500, 866], 30, 76, 94]],
-      face: [[446, 178, 508, 238, 560, 344, 622, 446, 690, 516, 690, 640, 610, 740, 490, 750, 398, 690, 372, 610, 356, 530, 330, 470, 340, 330], [470, 160, 404, 152, 342, 172, 290, 220, 246, 280, 208, 336, 184, 378, 176, 412, 186, 442, 212, 460, 248, 462, 296, 462, 360, 470, 430, 442, 482, 366, 496, 250]],
-      ear: [438, 262, 510, 232, 598, 246, 660, 296, 586, 320, 486, 318], horn: { x: 566, y: 190, from: 156, to: 140, start: 186, sweep: 48, root: 54, tip: 8, rings: 2, first: 0.4, last: 0.66 }, eye: [330, 288, 14], fore: [560, 815], hind: [1080, 770], pivot: [600, 640], ground: 1386, tall: 900, far: [-56, 60], leg: [1, 0.8] },
   };
   /** What hangs on which bone, from the farthest to the nearest: 8 to 11 are the two legs on the other side. */
   const PARTS = ["body", "head", "hu", "fu", "hu", "fu", "hl", "fl", "hl", "fl"], ORDER = [8, 4, 9, 5, 6, 2, 7, 3, 0, 1];
@@ -78,7 +74,7 @@
     const T = d.tall, [long, wide] = d.leg, mid = (d.fore[0] + d.hind[0]) / 2, locks = (list = []) => list.map((l, i) => wool(...l.slice(0, 4), 5 + i * 31));
     const leg = ([x, y], a, b, bend, when, by = 0) => ({ x: (mid - x + by) / T, y: (y - d.ground) / T, a: LONG[a] * long / T, b: LONG[b] * long / T, bend, when, far: by !== 0 });
     const paths = { body: [closed(d.body), ...locks(d.wool)], head: [...d.face.map(closed), ...locks(d.mane)] }; for (const k in LONG) paths[k] = [limb(LIMBS[k], LONG[k] * long, wide)];
-    return [name, { tall: T, wide, paths, horn: curl(d.horn), eye: d.eye, hoof: closed(HOOF), ear: d.ear && closed(d.ear), hinge: d.ear?.slice(0, 2), tail: closed(d.tail), root: d.tail.slice(0, 2), origin: { body: [mid, d.ground], head: d.pivot }, neck: [(mid - d.pivot[0]) / T, (d.pivot[1] - d.ground) / T],
+    return [name, { tall: T, wide, paths, horn: curl(d.horn), eye: d.eye, hoof: closed(HOOF), ear: d.ear && closed(d.ear), hinge: d.ear?.slice(0, 2), tail: closed(d.tail), root: d.tail.slice(0, 2), origin: { body: [mid, d.ground], head: d.pivot }, nose: (mid - min(...d.face.flatMap((l) => l.filter((_, i) => i % 2 === 0)))) / T, rear: (max(...d.tail.filter((_, i) => i % 2 === 0)) - mid) / T, neck: [(mid - d.pivot[0]) / T, (d.pivot[1] - d.ground) / T],
       legs: [leg(d.hind, "hu", "hl", -1, 0), leg(d.fore, "fu", "fl", 1, 0.25), leg(d.hind, "hu", "hl", -1, 0.5, d.far[1]), leg(d.fore, "fu", "fl", 1, 0.75, d.far[0])] }];
   }));
 
@@ -121,8 +117,9 @@
   /**
    * The whole view for n dots. W and H are the size of the screen, words the place
    * of the text, small a narrow screen, where the text stands below the mountain.
+   * With done the herd is there already; before is the herd of the view this one takes over from.
    */
-  function range({ W, H, words, small, n }) {
+  function range({ W, H, words, small, n, done, before }) {
     const rnd = chance(7), k = small ? max(0.62, min(0.9, W / 900)) : max(0.62, min(1.15, W / 1700)), cell = 3.5 * sqrt(k), U = small ? 104 * k : min(200 * k, H * 0.23), gap = W * (small ? 0.66 : 0.665), half = U * 0.3;
     // The two ledges, as they were drawn over a picture of the page.
     const far = through([[0, 0.17], [0.09, 0.205], [0.25, 0.3], [0.4, 0.395], [0.53, 0.475], [0.65, 0.565], [0.8, 0.65], [1, 0.752]]), near = through([[0, 0.31], [0.05, 0.362], [0.15, 0.475], [0.35, 0.6], [0.5, 0.68], [0.65, 0.755], [0.76, 0.855], [0.95, 0.954], [1, 0.98]]);
@@ -138,11 +135,23 @@
     };
     const a = rough(41), b = rough(1303), back = ledge((x) => line(far, x) + a(x / (190 * k)) * 7 * k, 311, 5, 5), front = ledge((x) => line(near, x) + lift * min(1, 1.6 - x / W) + b(x / (230 * k) + 9) * 8 * k, 97, 9, 8);
 
-    /* The herds, the first one in front. They climb to the left; the last of each is still outside. */
-    const goats = [], herd = (path, list, start, step, close) => list.forEach(([kind, big, out], i) => goats.push({ path, kind, of: HERD[kind], u: U * big, px: out ? W + U * out : start + i * step, x: i * 0.37, go: 1, nod: 0, fly: 0, lift: 0, up: 0, bones: [], feet: [], down: [], rest: 0, graze: 0, walk: 2.6 + i * 1.7 + rnd() * 2, ear: 0, tail: 0, flick: rnd() * 4, wag: rnd() * 3, blink: rnd() * 5, breath: rnd() * 6, near: close }));
-    herd(back.top, small ? [["young", 0.56], ["kid", 0.36, 0.9]] : [["young", 0.48], ["kid", 0.34], ["young", 0.5, 0.2]], W * (small ? 0.68 : 0.56), U * 0.92, false);
-    herd(front.top, small ? [["ram", 0.8], ["kid", 0.4], ["young", 0.62, 0.7]] : [["ram", 0.75], ["kid", 0.41], ["young", 0.58], ["kid", 0.38, 0.9]], W * (small ? 0.42 : 0.42), U * 1.3, true);
-    const wide = W + U * 3, ahead = (g) => { let least = Infinity; for (const o of goats) if (o !== g && o.near === g.near) { const d = ((g.px - o.px) % wide + wide) % wide - (g.u + o.u) * 1.02; if (d < least) least = d; } return least; };
+    /* The herds, the first one in front. They climb to the left, up to a line across both ledges, and there they
+       stay. A goat is: what it is, how big, where it starts (in widths of the page; past 1 it is still outside). */
+    const goats = [], herd = (path, close, list) => list.forEach(([kind, big, start], i) => goats.push({ path, kind, of: HERD[kind], u: U * big, start: W * min(1, start) + (start > 1 ? U * (start - 1) : 0), x: i * 0.37, go: 1, nod: 0, fly: 0, lift: 0, up: 0, bones: [], feet: [], down: [], rest: 0, graze: 0, walk: 2.6 + i * 1.7 + rnd() * 2, ear: 0, tail: 0, flick: rnd() * 4, wag: rnd() * 3, blink: rnd() * 5, breath: rnd() * 6, near: close }));
+    herd(back.top, false, small ? [["goat", 0.58, 0.68], ["goat", 0.54, 1.6]] : [["goat", 0.52, 0.56], ["ram", 0.5, 0.75], ["goat", 0.5, 1.5]]);
+    herd(front.top, true, small ? [["ram", 0.8, 0.42], ["goat", 0.68, 0.88]] : [["ram", 0.75, 0.45], ["goat", 0.66, 0.79], ["goat", 0.62, 1.9]]);
+    // Where each one stops. In front: the ram's nose on the line, the others behind it, all this side of the gap.
+    const first = goats.filter((g) => g.near), others = goats.filter((g) => !g.near), spare = gap - half - W * 0.152 - first.reduce((sum, g) => sum + (g.of.nose + g.of.rear) * g.u, 0), apart = small ? [0, 0.6] : [0, 0.4, 0.3];
+    let at = W * 0.152; first.forEach((g, i) => { at += spare * apart[i] + g.of.nose * g.u; g.goal = at; at += g.of.rear * g.u; });
+    // Behind: each a little after one in front, clear of its horns.
+    others.forEach((g, i) => { const o = first[i]; g.goal = max(W * 0.169, o.goal + o.u * (o.kind === "ram" ? -0.12 : 0.04)) + g.of.nose * g.u; });
+    const least = min(U * 0.14, max(0, spare) * 0.2), ahead = (g) => { let clear = Infinity; for (const o of goats) if (o.near === g.near && o.px < g.px && o !== g) clear = min(clear, g.px - g.of.nose * g.u - o.px - o.of.rear * o.u - least); return clear; };
+    goats.forEach((g, i) => {
+      const old = before?.length === goats.length ? before[i] : null, left = done ? 0 : old ? max(0, min(1, (old.px - old.goal) / (old.start - old.goal))) : 1; g.px = g.goal + (g.start - g.goal) * left;
+      // Nobody begins in the middle of the gap.
+      if (g.near && left && abs(g.px - gap) < half + g.u * 0.62) g.px = gap + half + g.u * 0.62;
+      if (left < 0.01) { g.home = true; g.go = 0; g.rest = 2 + rnd() * 5; g.graze = g.kind === "ram" ? -0.08 : rnd() < 0.5 ? 0.52 : 0; if (done && g.graze > 0) g.nod = g.graze; }
+    });
 
     // Small stones, knocked loose by a hoof; they roll down the rock.
     const stones = Array.from({ length: 26 }, () => ({ life: 0 })); let turn = 0;
@@ -157,30 +166,30 @@
         g.flick -= dt; if (g.flick < 0) g.flick = 1.6 + rnd() * 5; g.ear = g.flick < 0.34 ? sin(g.flick / 0.34 * PI * 3) * 0.34 : 0;
         g.wag -= dt; if (g.wag < 0) g.wag = 2 + rnd() * 6; g.tail = g.wag < 0.6 ? sin(g.wag / 0.6 * PI * 4) * 0.3 : 0;
         g.blink -= dt; if (g.blink < 0) g.blink = 2.5 + rnd() * 5;
-        if (g.leap || g.hop) {
-          const speed = g.leap ? 3 : 1.5, all = g.leap ? long / (g.u * 3) : 0.46;
-          g.fly += dt / all; g.px -= g.u * speed * dt; g.x += speed * 0.4 * dt; g.lift = 4 * g.fly * (1 - g.fly) * g.u * (g.leap ? 0.6 : 0.34); g.up = cos(g.fly * PI) * (g.leap ? 0.16 : 0.12) * ease(sin(g.fly * PI) * 3);
-          if (g.fly >= 1) { g.fly = g.lift = g.up = 0; knock(g.px - g.u * 0.4, g.path(g.px - g.u * 0.4), g.leap ? 9 : 2, g.leap ? 1.5 : 0.8); g.leap = g.hop = false; g.go = 1; }
+        if (g.leap) {
+          const speed = 3, all = long / (g.u * speed);
+          g.fly += dt / all; g.px -= g.u * speed * dt; g.x += speed * 0.4 * dt; g.lift = 4 * g.fly * (1 - g.fly) * g.u * 0.6; g.up = cos(g.fly * PI) * 0.16 * ease(sin(g.fly * PI) * 3);
+          if (g.fly >= 1) { g.fly = g.lift = g.up = 0; knock(g.px - g.u * 0.4, g.path(g.px - g.u * 0.4), 9, 1.5); g.leap = false; g.go = 1; }
           continue;
         }
         const edge = g.near && way > -g.u * 0.02 && way < g.u * 0.5, by = g.near && g.px < from + g.u * 2 && g.px > gap - half - g.u * 3;
+        const left = g.px - g.goal; if (!g.home && left < g.u * 0.02) { g.home = true; g.rest = 1.5 + rnd() * 2; g.graze = -0.08; }
         const seen = hypot(mx - g.px, my - (g.py - g.u * 0.9)) < g.u * 1.15 + 40;
-        let will = 1;
-        if (edge) { will = 0; g.ready = (g.ready ?? 0) + dt; if (g.ready > 0.75 && clear > long - g.u * 0.3) { g.leap = true; g.ready = 0; g.go = 0; g.fly = 0.001; knock(g.px + g.u * 0.4, g.path(g.px + g.u * 0.4), 5, 1); continue; }
+        let will = g.home ? 0 : min(1, 0.3 + left / g.u);
+        if (edge) { will = 0; g.ready = (g.ready ?? 0) + dt; if (g.ready > 0.75 && clear > long) { g.leap = true; g.ready = 0; g.go = 0; g.fly = 0.001; knock(g.px + g.u * 0.4, g.path(g.px + g.u * 0.4), 5, 1); continue; }
           // The others make room for whoever wants to jump.
-          for (const o of goats) if (o.near && o !== g && o.rest > 0.5 && g.ready > 0.3) o.rest = 0.5;
+          for (const o of goats) if (o.near && o !== g && !o.home && o.rest > 0.5 && g.ready > 0.3) o.rest = 0.5;
         }
+        // At the end of the way: looking out, then grazing, for as long as anybody watches.
+        else if (g.home) { if ((g.rest -= dt) < 0) { g.rest = 3 + rnd() * 6; g.graze = rnd() < (g.kind === "ram" ? 0.25 : 0.5) ? 0.52 : rnd() < 0.5 ? -0.1 : 0; } }
         else if (g.rest > 0) { g.rest -= dt; will = 0; if (g.rest <= 0) { g.walk = 3 + rnd() * 5; g.graze = 0; } }
-        else if ((g.walk -= dt) < 0 && !by) { g.rest = 3.5 + rnd() * 5; g.graze = rnd() < 0.5 ? 0.52 : -0.1; }
+        else if ((g.walk -= dt) < 0 && !by && left > g.u) { g.rest = 3.5 + rnd() * 5; g.graze = rnd() < 0.5 ? 0.52 : -0.1; }
         // Whoever comes near is looked at.
         if (seen) { will = 0; if (!g.saw) g.flick = 0.34; } g.saw = seen;
         if (clear < 0) will = 0;
         g.go += (will - g.go) * min(1, dt * 4); if (g.go < 0.01) g.go = 0;
         g.nod += ((seen ? -0.16 : g.rest > 0.8 ? g.graze + (g.graze > 0 ? sin(g.breath * 5) * 0.025 : 0) : edge ? 0.14 : 0) - g.nod) * min(1, dt * (seen ? 5 : 2.4));
-        // Kids jump for no reason.
-        if (g.kind === "kid" && g.go > 0.9 && !by && clear > g.u && rnd() < dt * 0.16) { g.hop = true; g.fly = 0.001; }
         const v = g.go * (g.near ? 0.42 : 0.38); g.x += v * dt; g.px -= v * g.u * dt; g.lift = edge ? -0.07 * g.u * (1 - g.go) * ease(g.ready / 0.6) : 0;
-        if (g.px < -U * 1.3) g.px += wide;
       }
       for (const g of goats) {
         pose(g, g.path);
@@ -194,7 +203,7 @@
     }
 
     /* The mountain, quietly: slabs side by side, each with a rim in shadow; between them the edges, which all lean
-       the same way and fade as they go down. Some of its dots come flying from the ram's head; the rest are painted once. */
+       the same way and fade as they go down. Some of its dots move when they are touched; the rest are painted once. */
     const wall = [], lx = -cos(1.08), ly = sin(1.08), free = (x, y) => ease((hypot(max(words.left - x, 0, x - words.right), max(words.top - y, 0, y - words.bottom)) - 14) / (80 * k));
     for (const [{ slabs, top: rim }, h, under] of [[back, MIST, front.top], [front, INK, () => H]]) for (const s of slabs) {
       const open = (x) => h === INK && abs(x - gap) < half, rows = Math.ceil(s.deep), dot = 1.5 * sqrt(k);
@@ -210,7 +219,7 @@
     const what = new Uint8Array(n), hue = new Uint8Array(n), size = new Float32Array(n), X = new Float32Array(n), Y = new Float32Array(n), of = new Uint8Array(n), bone = new Uint8Array(n);
     let i = 0; const mix = (list) => { for (let q = list.length - 1; q > 0; q--) { const m = floor(rnd() * (q + 1)); [list[q], list[m]] = [list[m], list[q]]; } return list; };
     const order = mix(Array.from({ length: n }, (_, q) => q)), add = (w, x, y, s, h) => { const q = order[i++]; what[q] = w; X[q] = x; Y[q] = y; size[q] = s; hue[q] = h; return q; };
-    // A goat is painted whole; so that it can come flying from the ram's head, it is dots at first.
+    // A goat is painted whole; so that a click can scatter it, it is dots as well.
     const pen = document.createElement("canvas").getContext("2d"), flock = [];
     goats.forEach((g, id) => PARTS.forEach((name, part) => {
       const { paths, tall, origin, horn } = g.of, [ox, oy] = origin[name] ?? [0, 0], one = g.u / tall, step = cell * 1.3 / one, shapes = name === "head" ? [...paths.head, horn.path] : paths[name];
@@ -219,14 +228,16 @@
     mix(flock); while (i < n * 0.75 && flock.length) { const [id, part, x, y] = flock.pop(), q = add(2, x, y, cell * 0.46, INK); of[q] = id; bone[q] = part; }
     mix(wall); while (i < n && wall.length) add(1, ...wall.pop());
 
-    /** The part of the mountain that lies still, as a picture, and the grain of the goats: square dots, close together. */
-    const picture = document.createElement("canvas"); let grain, shade, side = 1, ink, mist;
+    /** The part of the mountain that lies still, a layer of its own behind the dots, and the grain of the goats: square dots, close together.
+        Both are kept in memory: on the graphics card they were lost now and then, and the page stayed empty. */
+    const picture = document.createElement("canvas"), kept = { willReadFrequently: true }; picture.className = "mountain"; picture.setAttribute("aria-hidden", "true");
+    let grain, shade, side = 1, ink, mist;
     const paint = (colours, scale) => {
-      picture.width = round(W * scale); picture.height = round(H * scale); const p = picture.getContext("2d"); p.scale(scale, scale); ink = `rgb(${colours[INK]})`; mist = `rgb(${colours[MIST]})`;
+      picture.width = round(W * scale); picture.height = round(H * scale); const p = picture.getContext("2d", kept); p.scale(scale, scale); ink = `rgb(${colours[INK]})`; mist = `rgb(${colours[MIST]})`;
       for (const h of [MIST, INK]) { p.fillStyle = h === INK ? ink : mist; for (const [x, y, s, c] of wall) if (c === h && s > 0.1) p.fillRect(x - s, y - s, s * 2, s * 2); }
       // The legs on the other side are a little lighter.
       const toward = (t) => `rgb(${colours[INK].map((v, m) => round(mixed(v, colours[MIST][m], t)))})`, c = max(3, round(cell * scale)), thin = max(1, round(c * 0.2)); side = 1 / scale;
-      [grain, shade] = [[0.34, 0], [0.8, 0.52]].map(([gap, dot]) => { const tile = document.createElement("canvas"), t = tile.getContext("2d"); tile.width = tile.height = c; t.fillStyle = toward(gap); t.fillRect(0, 0, c, c); t.fillStyle = toward(dot); t.fillRect(0, 0, c - thin, c - thin); return pen.createPattern(tile, "repeat"); });
+      [grain, shade] = [[0.34, 0], [0.8, 0.52]].map(([gap, dot]) => { const tile = document.createElement("canvas"), t = tile.getContext("2d", kept); tile.width = tile.height = c; t.fillStyle = toward(gap); t.fillRect(0, 0, c, c); t.fillStyle = toward(dot); t.fillRect(0, 0, c - thin, c - thin); return pen.createPattern(tile, "repeat"); });
     };
 
     /** Puts the herd on an empty page; the mountain comes behind it. */
@@ -271,8 +282,4 @@
     return out;
   }
   window.GOCH_RANGE = range;
-
-  // The ram's head stands there first; then its dots become the mountain.
-  const stage = document.querySelector("[data-then]");
-  if (stage) setTimeout(() => { stage.dataset.dots = stage.dataset.then; document.dispatchEvent(new Event("goch:shape")); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 2600);
 }

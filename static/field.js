@@ -1,8 +1,9 @@
 // The dots. Every element with data-dots names a shape; the dots gather in the
 // one nearest the middle of the screen, and stream over to the next as you scroll.
 {
-  const canvas = document.getElementById("field"), pen = canvas.getContext("2d");
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  // A picture that is drawn only once is kept in memory: the graphics card may lose it.
+  const canvas = document.getElementById("field"), pen = canvas.getContext("2d", { willReadFrequently: calm.matches });
   const MOST = innerWidth < 700 ? 5200 : 8600;
   const rnd = (() => { let a = 9; return () => { a = (a * 16807) % 2147483647; return a / 2147483647; }; })();
 
@@ -66,11 +67,11 @@
 
   /** Where each dot belongs, from the corner of its figure. */
   function gather(figure) {
-    const box = figure.getBoundingClientRect(); shape = figure.dataset.dots; turn = figure.turn; plan = shape === "next" ? figure.plan : null; range = null;
+    const box = figure.getBoundingClientRect(); shape = figure.dataset.dots; turn = figure.turn; plan = shape === "next" ? figure.plan : null; const before = range?.goats; range?.picture.remove(); range = null;
     if (shape === "range") {
       home = figure.closest("main"); const r = home.getBoundingClientRect(), t = home.querySelector(".side").getBoundingClientRect(), small = r.width <= 860 && t.top > r.height * 0.3 && t.width > r.width * 0.6;
-      range = window.GOCH_RANGE({ W: r.width, H: r.height, small, n: N, words: { left: t.left - r.left, right: (small ? t.right : Math.max(...[...home.querySelectorAll(".side h1, .side .on")].map((e) => { const l = document.createRange(); l.selectNodeContents(e); return l.getBoundingClientRect().right; }))) - r.left, top: t.top - r.top, bottom: t.bottom - r.top } });
-      accent = "found"; range.paint([0, 1, 2, 3].map(colour), scale);
+      range = window.GOCH_RANGE({ W: r.width, H: r.height, small, n: N, before, done: calm.matches, words: { left: t.left - r.left, right: (small ? t.right : Math.max(...[...home.querySelectorAll(".side h1, .side .on")].map((e) => { const l = document.createRange(); l.selectNodeContents(e); return l.getBoundingClientRect().right; }))) - r.left, top: t.top - r.top, bottom: t.bottom - r.top } });
+      accent = "found"; range.paint([0, 1, 2, 3].map(colour), scale); home.append(range.picture);
       for (let i = 0; i < N; i++) { const at = range.at(i); tx[i] = at.x + r.left - box.left; ty[i] = at.y + r.top - box.top; hue[i] = range.hue[i]; ts[i] = range.size[i]; wait[i] = seed[i] * 0.9; }
       return;
     }
@@ -166,11 +167,11 @@
   function draw(age = 9) {
     pen.setTransform(scale, 0, 0, scale, 0, 0); pen.clearRect(0, 0, W, H);
     if (!range) return lay();
-    // First the herd, painted whole; behind it the mountain, and the dots that are still on their way.
+    // First the herd, painted whole; behind it the dots that are still on their way. The mountain is a layer of its own.
     const { left, top } = home.getBoundingClientRect(), part = (from, long) => Math.max(0, Math.min(1, (age - from) / long)), herd = part(1.7, 0.8);
     if (herd) range.stand(pen, left, top, herd);
-    pen.globalCompositeOperation = "destination-over"; lay((i) => range.what[i] !== 2 || herd < 1);
-    pen.globalAlpha = part(0.7, 1.8); pen.drawImage(range.picture, left, top, range.W, range.H); pen.globalAlpha = 1; pen.globalCompositeOperation = "source-over";
+    pen.globalCompositeOperation = "destination-over"; lay((i) => range.what[i] !== 2 || herd < 1); pen.globalCompositeOperation = "source-over";
+    range.picture.style.opacity = part(0.7, 1.8);
   }
 
   function step(time, box) {
@@ -202,11 +203,13 @@
     dust += ((loose ? 1 : 0) - dust) * 0.06;
   }
 
+  /** Every dot is where it belongs at once: with less motion, and for the mountain, which stands there from the start. */
+  const place = (box) => { for (let i = 0; i < N; i++) { px[i] = box.left + tx[i]; py[i] = box.top + ty[i]; vx[i] = vy[i] = 0; size[i] = ts[i]; } };
   /** Less motion was asked for: the shape simply stands there. */
   function still() {
     const figure = nearest(); if (!figure) return;
     now = figure; gather(figure); const box = figure.getBoundingClientRect();
-    for (let i = 0; i < N; i++) { px[i] = box.left + tx[i]; py[i] = box.top + ty[i]; size[i] = ts[i]; }
+    place(box);
     dust = shape === "dust" ? 1 : 0; draw();
   }
 
@@ -217,7 +220,7 @@
     const moved = scrollY - top; top = scrollY;
     if (moved) for (let i = 0; i < N; i++) py[i] -= moved;
     const next = nearest();
-    if (next && (next !== now || next.dataset.dots !== shape || next.turn !== turn)) { now = next; gather(next); since = time; }
+    if (next && (next !== now || next.dataset.dots !== shape || next.turn !== turn)) { const first = !now; now = next; gather(next); since = time; if (first && range) { place(next.getBoundingClientRect()); since -= 3000; } }
     if (!now) return;
     const box = now.getBoundingClientRect(), room = 60 + H * 0.14, away = box.bottom < -room || box.top > H + room || shape === "window";
     // Nothing to see for a while: rest.
