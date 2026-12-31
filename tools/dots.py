@@ -15,8 +15,9 @@ HERE = pathlib.Path(__file__).parent
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 # name: (width, height, about how many dots)
 SHAPES = {"ram": (1400, 1400, 8600), "head": (1000, 1000, 1900), "word": (2056, 765, 5200), "steps": (860, 680, 3400),
-          "page": (780, 1000, 4000), "undo": (1000, 1000, 5400), "laptop": (1000, 780, 5200), "models": (1000, 1000, 4200), "kid": (1000, 1000, 5200)}
-MARKS = {"page": "found", "undo": "found", "laptop": "local"}  # the colour of the red parts
+          "page": (780, 1000, 4000), "undo": (1000, 1000, 5400), "laptop": (1000, 780, 5200), "models": (1000, 1000, 4200), "kid": (1000, 1000, 5200),
+          "zerre": (1400, 560, 4600), "schwa": (1000, 1000, 3400)}
+MARKS = {"page": "found", "undo": "found", "laptop": "local", "zerre": "local", "schwa": "local"}  # the colour of the red parts
 HEAD = re.sub(r"^[\s\S]*?<svg[^>]*>|</svg>\s*$", "", (HERE / "shapes/head.svg").read_text("utf8"))
 head = lambda m: f'<g transform="translate({m[1]} {m[2]}) scale({int(m[3]) / 1000})" color="{"#f00" if m[4] else "#000"}">{HEAD}</g>'
 random.seed(7)
@@ -33,16 +34,16 @@ for name, (w, h, want) in SHAPES.items():
         ink, mark = green, ImageChops.subtract(red, green)
     def cells(step):
         cols, rows = int(w / step), int(h / step)
-        small = ink.resize((cols, rows), Image.BOX).load()
-        return [(x, y) for y in range(rows) for x in range(cols) if small[x, y] < 128]
+        small, own = ink.resize((cols, rows), Image.BOX).load(), mark.resize((cols, rows), Image.BOX).load()
+        return [(x, y, own[x, y] * 2 > 255 - small[x, y]) for y in range(rows) for x in range(cols) if small[x, y] < 128]
     low, high = 1.0, 60.0
     for _ in range(24):
         step = (low + high) / 2
         low, high = (step, high) if len(cells(step)) > want else (low, step)
-    dots = [((x + .5 + random.uniform(-.22, .22)) * step, (y + .5 + random.uniform(-.22, .22)) * step) for x, y in cells(step)]
+    dots = [((x + .5 + random.uniform(-.22, .22)) * step, (y + .5 + random.uniform(-.22, .22)) * step, own) for x, y, own in cells(step)]
     random.shuffle(dots)
     longest = max(w, h)
-    data = b"".join(struct.pack("<HH", round(x / longest * 65535) & ~1 | (mark.getpixel((min(int(x), w - 1), min(int(y), h - 1))) > 128), round(y / longest * 65535)) for x, y in dots)
+    data = b"".join(struct.pack("<HH", round(x / longest * 65535) & ~1 | own, round(y / longest * 65535)) for x, y, own in dots)
     out.append(f'  {name}: {{ w: {w / longest:.4f}, h: {h / longest:.4f}, cell: {step / longest:.5f}, {f'marks: "{MARKS[name]}", ' if name in MARKS else ""}dots: "{base64.b64encode(data).decode()}" }},')
     print(name, len(dots), "dots, cell", round(step, 2))
 (HERE.parent / "static/dots.js").write_text("// Made by tools/dots.py from the drawings in tools/shapes; do not edit.\nwindow.GOCH_DOTS = {\n" + "\n".join(out) + "\n};\n", "utf8")

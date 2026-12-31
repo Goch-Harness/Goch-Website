@@ -70,7 +70,7 @@ ${body}
 `;
 }
 
-function home(t, site) {
+function home(t) {
   const h = t.home, img = `${t.lang === "en" ? "" : "../"}static/img/${t.lang}`;
   return `<section class="hero">
 ${dots("ram")}
@@ -78,7 +78,6 @@ ${dots("ram")}
 <h1>${esc(h.h1)}</h1>
 <p>${esc(h.lead)}</p>
 <p class="acts"><a class="pill" href="download.html">${esc(h.get)}</a><a href="info.html">${esc(h.more)}</a></p>
-<p class="small">${esc(h.system(site.version))}</p>
 </div>
 </section>
 
@@ -103,6 +102,15 @@ ${each(h.box.ways, (w, i) => `<button type="button" id="way-${w.id}" aria-presse
 <div class="glow" aria-hidden="true"></div>
 ${dots("dust")}
 ${spoken(h.bloom, "p")}
+</section>
+
+<section class="inside">
+${dots("zerre")}
+<div class="words">
+<h2>${esc(h.zerre.h2)}</h2>
+<p>${esc(h.zerre.text)}</p>
+<p class="small">${esc(h.zerre.small)}</p>
+</div>
 </section>
 
 <section class="window">

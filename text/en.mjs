@@ -7,7 +7,6 @@ export default {
     h1: "An agent that works on your own computer",
     lead: "Open a folder and write what you need. Goch reads the files, does the work and names its sources. A model comes inside, so it runs without an account or the internet.",
     get: "Download", more: "What it can do",
-    system: (v) => `Beta ${v} for Windows 11`,
     box: {
       h2: "One message box for every job",
       text: "The model decides whether to answer, use its tools or call in more agents. To decide yourself, put one word in the message.",
@@ -23,9 +22,14 @@ export default {
       [1, "With the model that comes inside, nothing you write leaves this computer."],
       [0, "Cloud models, web search and connected services stay off until you turn them on."],
     ],
+    zerre: {
+      h2: "Zərrə comes inside",
+      text: "Goch works with any model and is built around none. So that it can answer from the first minute, Zərrə comes with it: an Azerbaijani model that runs on your own computer, without the internet.",
+      small: "The name means a particle, and it is a small model. For harder work, choose a larger one in the message box.",
+    },
     window: {
       h2: "What it looks like",
-      text: "Real answers from Zərrə, the model that comes inside, on a laptop with an RTX 4050.",
+      text: "Real answers from Zərrə on a laptop with an RTX 4050.",
       label: "Pictures of the window",
       shots: [
         { id: "ask", tab: "Ask about a file", alt: "Goch answers when a lease ends and how much the deposit is, and names the file lease.md as its source." },
@@ -34,9 +38,9 @@ export default {
       ],
     },
     models: [
-      [0, "Works with"], [1, "Zərrə,"], [0, "which comes inside, any"], [1, "GGUF file,"], [0, "your own"],
-      [1, "Ollama, LM Studio, vLLM"], [0, "or"], [1, "llama.cpp"], [0, "server, and"],
-      [1, "OpenAI, Anthropic, Gemini, DeepSeek, OpenRouter, xAI, Mistral, Groq"], [0, "and 11 more providers, with your own key."],
+      [0, "Or choose another model: any"], [1, "GGUF file,"], [0, "your own"],
+      [1, "Ollama, LM Studio, vLLM"], [0, "or"], [1, "llama.cpp"], [0, "server, or"],
+      [1, "OpenAI, Anthropic, Gemini, DeepSeek, OpenRouter, xAI, Mistral, Groq"], [0, "or one of 11 more providers, with your own key."],
     ],
     rows: [
       ["Every change can be undone", "Goch keeps the version of a file from before each change for 30 days. One click puts the files back to how they were before a message."],
@@ -59,7 +63,8 @@ export default {
       { id: "agents", figure: "swarm", name: "Agents", text: "Write @swarm. Up to four agents share a big job and bring back one answer." },
       { id: "undo", figure: "undo", name: "Undo", text: "The old version of every file it changes is kept for 30 days. One click brings it back." },
       { id: "privacy", figure: "laptop", name: "Privacy", text: "With the built-in model, nothing you write leaves this computer. The cloud is off until you turn it on." },
-      { id: "models", figure: "models", name: "Models", text: "Zərrə is built in. Any GGUF file, your own server and 19 cloud providers work too." },
+      { id: "models", figure: "models", name: "Models", text: "Goch is not built around one model. Use any GGUF file, your own server or 19 cloud providers." },
+      { id: "zerre", figure: "schwa", name: "Zərrə", text: "The model that comes inside. It is Azerbaijani, runs on your computer and needs no internet." },
       { id: "beta", figure: "kid", name: "Beta", text: "Still growing. Small models are often wrong, so check the facts. In an emergency call for help, do not ask the model." },
     ],
   },

@@ -102,6 +102,9 @@ nav .theme { margin-right: -11px; }
 .bloom .spoken { max-width: 21em; text-wrap: pretty; padding-inline: 16px; color: light-dark(#dbe6c9, #bccbe6); opacity: clamp(0, (var(--lit) - .35) * 2, 1); }
 .bloom .spoken strong { color: #fff; }
 
+/* The dust of the view above gathers into the name: a zərrə is a particle. */
+.inside { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px clamp(24px, 5vw, 80px); align-items: center; padding-block: 90px; }
+.inside .dots { width: 100%; aspect-ratio: 1400 / 560; }
 .window { padding-block: 90px 60px; display: grid; gap: 14px; }
 .window .tabs { margin-inline: -10px; }
 .screen { border-radius: 14px; overflow: hidden; box-shadow: 0 40px 90px -30px var(--shade), 0 0 0 1px var(--line); }
@@ -159,19 +162,19 @@ footer nav a { font-size: 15px; font-weight: 500; text-decoration: none; padding
 footer nav a:hover { text-decoration: underline; }
 
 @media (max-width: 860px) {
-  .hero, .ways { grid-template-columns: minmax(0, 1fr); }
+  .hero, .ways, .inside { grid-template-columns: minmax(0, 1fr); }
   .hero { align-content: end; gap: 20px; padding-top: 84px; }
   .hero .words, .hero .dots { grid-area: auto; }
   .hero .dots { height: min(44svh, 420px); align-self: end; }
   .hero .words { max-width: 600px; }
-  .ways { align-content: center; }
+  .ways, .inside { align-content: center; }
   /* Too narrow for soft sides: the green runs from edge to edge. */
   .glow { --down: transparent 0%, rgb(0 0 0 / .009) 3.4%, rgb(0 0 0 / .058) 6.8%, rgb(0 0 0 / .163) 10.2%, rgb(0 0 0 / .317) 13.6%, rgb(0 0 0 / .5) 17%, rgb(0 0 0 / .683) 20.4%, rgb(0 0 0 / .837) 23.8%, rgb(0 0 0 / .942) 27.2%, rgb(0 0 0 / .991) 30.6%, #000 34%, #000 66%, rgb(0 0 0 / .991) 69.4%, rgb(0 0 0 / .942) 72.8%, rgb(0 0 0 / .837) 76.2%, rgb(0 0 0 / .683) 79.6%, rgb(0 0 0 / .5) 83%, rgb(0 0 0 / .317) 86.4%, rgb(0 0 0 / .163) 89.8%, rgb(0 0 0 / .058) 93.2%, rgb(0 0 0 / .009) 96.6%, transparent 100%; -webkit-mask: linear-gradient(var(--down)); mask: linear-gradient(var(--down)); }
 }
 /* Upright and narrow: on Info and Download the figure stands above the words. */
 @media (max-width: 860px) and (max-aspect-ratio: 1/1) {
   .info main, .download main { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(180px, 1fr) auto; gap: 22px; padding-block: 76px 24px; font-size: clamp(16px, 2.2vw, 19px); }
-  .info main { grid-template-rows: clamp(118px, 100svh - 548px, 46svh) auto; align-content: start; }
+  .info main { grid-template-rows: clamp(118px, 100svh - 588px, 46svh) auto; align-content: start; }
   .figure { grid-row: 1; }
   .side { max-width: 560px; gap: 16px; }
   .info .side { align-self: start; }

@@ -7,7 +7,6 @@ export default {
     h1: "Öz kompüterinizdə işləyən agent",
     lead: "Qovluq açın və nə lazım olduğunu yazın. Goch faylları oxuyur, işi görür və mənbələrini göstərir. Model proqramın içindədir, ona görə hesab və internet lazım deyil.",
     get: "Yüklə", more: "Nə edə bilir",
-    system: (v) => `Windows 11 üçün beta ${v}`,
     box: {
       h2: "Hər iş üçün bir mesaj sahəsi",
       text: "Cavab vermək, alətlərdən istifadə etmək və ya başqa agentləri çağırmaq: buna model özü qərar verir. Özünüz seçmək istəsəniz, mesaja bir söz yazın.",
@@ -23,9 +22,14 @@ export default {
       [1, "Proqramın içindəki modellə yazdığınız heç nə bu kompüterdən çıxmır."],
       [0, "Bulud modelləri, internet axtarışı və bağlantılar siz açana qədər sönülüdür."],
     ],
+    zerre: {
+      h2: "Zərrə proqramın içindədir",
+      text: "Goch istənilən modellə işləyir və heç birinə bağlı deyil. İlk dəqiqədən cavab verə bilsin deyə Zərrə onunla birlikdə gəlir: öz kompüterinizdə, internetsiz işləyən Azərbaycan dili modeli.",
+      small: "Adı kimi kiçik modeldir. Daha çətin iş üçün mesaj sahəsində daha böyük model seçin.",
+    },
     window: {
       h2: "Necə görünür",
-      text: "Proqramın içindəki model olan Zərrənin RTX 4050 kartlı noutbukda verdiyi real cavablar.",
+      text: "Zərrənin RTX 4050 kartlı noutbukda verdiyi real cavablar.",
       label: "Pəncərənin şəkilləri",
       shots: [
         { id: "ask", tab: "Fayl haqqında soruşun", alt: "Goch icarə haqqını və müqavilənin bitmə tarixini icare.md faylından oxuyub yazır." },
@@ -34,9 +38,9 @@ export default {
       ],
     },
     models: [
-      [0, "Proqramın içindəki"], [1, "Zərrə,"], [0, "istənilən"], [1, "GGUF faylı,"], [0, "öz"],
-      [1, "Ollama, LM Studio, vLLM"], [0, "və ya"], [1, "llama.cpp"], [0, "serveriniz, öz açarınızla isə"],
-      [1, "OpenAI, Anthropic, Gemini, DeepSeek, OpenRouter, xAI, Mistral, Groq"], [0, "və daha 11 provayderlə işləyir."],
+      [0, "Başqa model də seçə bilərsiniz: istənilən"], [1, "GGUF faylı,"], [0, "öz"],
+      [1, "Ollama, LM Studio, vLLM"], [0, "və ya"], [1, "llama.cpp"], [0, "serveriniz, həmçinin öz açarınızla"],
+      [1, "OpenAI, Anthropic, Gemini, DeepSeek, OpenRouter, xAI, Mistral, Groq"], [0, "və daha 11 provayder."],
     ],
     rows: [
       ["Hər dəyişikliyi geri almaq olur", "Goch faylın hər dəyişiklikdən əvvəlki halını 30 gün saxlayır. Bir kliklə fayllar mesajdan əvvəlki vəziyyətinə qayıdır."],
@@ -59,7 +63,8 @@ export default {
       { id: "agents", figure: "swarm", name: "Agentlər", text: "@swarm yazın. Böyük işi ən çoxu dörd agent bölüşür və bir cavab gətirir." },
       { id: "undo", figure: "undo", name: "Geri qaytarma", text: "Dəyişdiyi hər faylın köhnə versiyası 30 gün saxlanır. Bir kliklə geri qayıdır." },
       { id: "privacy", figure: "laptop", name: "Məxfilik", text: "Proqramın öz modeli ilə yazdığınız heç nə bu kompüterdən çıxmır. Bulud siz açana qədər sönülüdür." },
-      { id: "models", figure: "models", name: "Modellər", text: "Zərrə proqramın içindədir. İstənilən GGUF faylı, öz serveriniz və 19 bulud provayderi də işləyir." },
+      { id: "models", figure: "models", name: "Modellər", text: "Goch bir modelə bağlı deyil. İstənilən GGUF faylı, öz serveriniz və ya 19 bulud provayderi ilə işləyir." },
+      { id: "zerre", figure: "schwa", name: "Zərrə", text: "Proqramla birlikdə gələn model. Azərbaycan dilindədir, kompüterinizdə işləyir və internet istəmir." },
       { id: "beta", figure: "kid", name: "Beta", text: "Hələ böyüyür. Kiçik modellər tez-tez səhv edir, faktları yoxlayın. Təcili vəziyyətdə modeldən soruşmayın, təcili yardıma zəng edin." },
     ],
   },
