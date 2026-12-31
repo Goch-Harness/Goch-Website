@@ -22,7 +22,8 @@ function layout(t, page, site, body) {
   const root = t.lang === "en" ? "" : "../", other = t.lang === "en" ? "az/" : "../", text = t[page];
   const file = page === "home" ? "index.html" : `${page}.html`;
   const title = page === "home" ? "Goch" : `${text.title === text.h1 && /Goch/.test(text.title) ? text.title : `${text.title} · Goch`}`;
-  const away = site.url ? `\n<link rel="canonical" href="${site.url}/${t.lang === "az" ? "az/" : ""}${file}">\n<meta property="og:url" content="${site.url}/${t.lang === "az" ? "az/" : ""}${file}">
+  const here = `${site.url}/${t.lang === "az" ? "az/" : ""}${page === "home" ? "" : file}`;
+  const away = site.url ? `\n<link rel="canonical" href="${here}">\n<meta property="og:url" content="${here}">
 <meta property="og:image" content="${site.url}/static/img/share-${t.lang}.jpg">
 <meta name="twitter:card" content="summary_large_image">` : "";
   return `<!DOCTYPE html>

@@ -1,7 +1,8 @@
 # Goch website
 
 The website of Goch, a desktop agent app that works in your folders with any
-model: https://goch-harness.vercel.app. Three pages, Home, Info and Download, in English and Azerbaijani.
+model: https://goch-harness.vercel.app. Three pages, Home, Info and
+Download, in English and Azerbaijani.
 
 ```
 node build.mjs
