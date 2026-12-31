@@ -145,7 +145,7 @@ nav .theme { margin-right: -11px; }
 .end p { max-width: 52ch; }
 
 /* Info and Download: one screen, nothing scrolls, things change in place. */
-.info main, .download main { overflow-x: clip; min-height: max(100svh, 540px); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 4vw, 72px); padding: 92px clamp(20px, 5vw, 88px) clamp(28px, 6vh, 64px) max(var(--gutter), calc((100vw - var(--wide)) / 2)); font-size: clamp(16px, 10px + .5vw, 21px); }
+.info main, .download main { overflow: clip; min-height: max(100svh, 540px); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 4vw, 72px); padding: 92px clamp(20px, 5vw, 88px) clamp(28px, 6vh, 64px) max(var(--gutter), calc((100vw - var(--wide)) / 2)); font-size: clamp(16px, 10px + .5vw, 21px); }
 .side { position: relative; z-index: 2; align-self: end; display: grid; gap: 22px; max-width: 620px; }
 .figure { position: relative; }
 .figure .dots { position: absolute; inset: 0; }
