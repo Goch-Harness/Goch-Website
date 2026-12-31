@@ -14,6 +14,7 @@
   --found: light-dark(#a87b17, #d3a845);
   --tile: #c9281d;
   --shine: light-dark(#d29a1c, #ffe6a3);
+  --mist: light-dark(#8f897c, #77726a);
   --pale: light-dark(#e6edd3, #d3e0f7);
   --shade: light-dark(rgb(60 54 42 / .16), rgb(0 0 0 / .5));
   --gutter: max(5vw, 20px);
@@ -105,6 +106,9 @@ nav .theme { margin-right: -11px; }
 
 /* Zərrə at work: the dust of the view above becomes its next word (static/next.js). */
 .inside { min-height: 100svh; display: grid; align-content: center; gap: 10px; padding-block: 90px 60px; }
+.inside .more { margin-top: -10px; }
+.more a { display: inline-block; padding-block: 10px; transition: color .2s; }
+.more a:hover { color: var(--ink); }
 .stage { position: relative; height: clamp(440px, 66svh, 720px); }
 .stage .dots { position: absolute; inset: 0; }
 .next { position: absolute; inset: 0; z-index: 2; pointer-events: none; }

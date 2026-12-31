@@ -22,6 +22,7 @@ Open `dist/index.html` to look at it.
 | `static/dots.js` | The shapes as dots, made by `python tools/dots.py` from the drawings in `tools/shapes` |
 | `static/next.js` | Zərrə choosing its next word: the dots part towards five words, as many to each as its chance, and become the one it takes |
 | `static/said.js` | The words and chances for that, measured on Zərrə itself with `python tools/next.py` |
+| `static/goats.js` | The mountain and the herd on Download, drawn from curves. The ram's head stands there first, then its dots become the scene. The feet are set on the rock; the goats rest, graze, look up at the pointer and leap over the gap |
 | `static/theme.js` | The light and dark switch. The site follows the computer until you choose; the choice stays in your browser |
 | `static/page.js` | The message box you can try, the tabs, the words on Info, the moment of colour on Home |
 | `static/img` | Pictures of the real window, with real answers |

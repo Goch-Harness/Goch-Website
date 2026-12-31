@@ -25,6 +25,7 @@ export default {
     zerre: {
       h2: "Zərrə proqramın içindədir",
       text: "Goch istənilən modellə işləyir və heç birinə bağlı deyil. İlk dəqiqədən cavab verə bilsin deyə Zərrə onunla birlikdə gəlir: öz kompüterinizdə, internetsiz işləyən Azərbaycan dili modeli.",
+      more: "Zərrə haqqında daha ətraflı",
       picture: "Zərrə azərbaycanca cümləni davam etdirir. Nöqtələr nəzərdən keçirdiyi beş sözə hər birinin ehtimalı qədər axır, sonra isə seçdiyi sözə çevrilir.",
     },
     window: {

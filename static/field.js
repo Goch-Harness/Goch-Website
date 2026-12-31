@@ -37,7 +37,7 @@
 
   const rgb = (el) => getComputedStyle(el).color.match(/[\d.]+/g).slice(0, 3).map(Number);
   const colours = () => { const probe = document.createElement("i"); document.body.append(probe);
-    probe.style.color = "var(--ink)"; ink = rgb(probe); probe.style.color = "var(--pale)"; pale = rgb(probe); for (const name of ["tile", "found", "local", "shine"]) { probe.style.color = `var(--${name})`; accents[name] = rgb(probe); } probe.remove(); };
+    probe.style.color = "var(--ink)"; ink = rgb(probe); probe.style.color = "var(--pale)"; pale = rgb(probe); for (const name of ["tile", "found", "local", "shine", "mist"]) { probe.style.color = `var(--${name})`; accents[name] = rgb(probe); } probe.remove(); range?.paint([0, 1, 2, 3].map(colour), scale); };
 
   /** Zərrə's next word (static/next.js): dots run from the end of its sentence to the words it considers. */
   const lane = new Int8Array(N), side = new Float32Array(N), went = new Float32Array(N);
@@ -61,9 +61,19 @@
     const again = u < went[i]; went[i] = u; return again;
   }
 
+  /** The mountain of static/goats.js lies across the whole page, whatever the size of its figure. */
+  let range = null, home = null;
+
   /** Where each dot belongs, from the corner of its figure. */
   function gather(figure) {
-    const box = figure.getBoundingClientRect(); shape = figure.dataset.dots; turn = figure.turn; plan = shape === "next" ? figure.plan : null;
+    const box = figure.getBoundingClientRect(); shape = figure.dataset.dots; turn = figure.turn; plan = shape === "next" ? figure.plan : null; range = null;
+    if (shape === "range") {
+      home = figure.closest("main"); const r = home.getBoundingClientRect(), t = home.querySelector(".side").getBoundingClientRect(), small = r.width <= 860 && t.top > r.height * 0.3 && t.width > r.width * 0.6;
+      range = window.GOCH_RANGE({ W: r.width, H: r.height, small, n: N, words: { left: t.left - r.left, right: (small ? t.right : Math.max(...[...home.querySelectorAll(".side h1, .side .on")].map((e) => { const l = document.createRange(); l.selectNodeContents(e); return l.getBoundingClientRect().right; }))) - r.left, top: t.top - r.top, bottom: t.bottom - r.top } });
+      accent = "found"; range.paint([0, 1, 2, 3].map(colour), scale);
+      for (let i = 0; i < N; i++) { const at = range.at(i); tx[i] = at.x + r.left - box.left; ty[i] = at.y + r.top - box.top; hue[i] = range.hue[i]; ts[i] = range.size[i]; wait[i] = seed[i] * 0.9; }
+      return;
+    }
     if (plan?.kind === "weigh") {
       accent = "found";
       let sum = 0; const upto = plan.ends.map((e) => (sum += e.share)), dot = W < 700 ? 0.66 : 1;
@@ -138,25 +148,41 @@
     if (calm.matches) still();
   }
 
-  function draw(ox, oy) {
-    pen.setTransform(scale, 0, 0, scale, 0, 0); pen.clearRect(0, 0, W, H);
-    // One dot in fourteen is red, or a part of the drawing has a colour of its own, or a word shines in two golds; over the green or the blue they all turn pale.
-    for (const part of [0, 1, 2]) {
-      pen.fillStyle = `rgb(${(part === 2 ? accents.shine : part ? accents[accent] : ink).map((c, k) => Math.round(c + (pale[k] - c) * dust))})`;
+  /** The colours of the dots by number; over the green or the blue they all turn pale. */
+  const colour = (part) => (part ? accents[[accent, "shine", "mist"][part - 1]] : ink).map((c, k) => Math.round(c + (pale[k] - c) * dust));
+  /** All dots, or only those for which which(i) is true. */
+  function lay(which) {
+    // One dot in fourteen is red, or a part of the drawing has a colour of its own, or a word shines in two golds.
+    for (let part = 0; part < 4; part++) {
+      pen.fillStyle = `rgb(${colour(part)})`;
       for (let i = 0; i < N; i++) {
-        if (hue[i] !== part) continue;
+        if (hue[i] !== part || (which && !which(i))) continue;
         const s = size[i]; if (s < 0.12) continue;
         const x = px[i], y = py[i]; if (y < -4 || y > H + 4) continue;
         pen.fillRect(x - s, y - s, s * 2, s * 2);
       }
     }
   }
+  function draw(age = 9) {
+    pen.setTransform(scale, 0, 0, scale, 0, 0); pen.clearRect(0, 0, W, H);
+    if (!range) return lay();
+    // First the herd, painted whole; behind it the mountain, and the dots that are still on their way.
+    const { left, top } = home.getBoundingClientRect(), part = (from, long) => Math.max(0, Math.min(1, (age - from) / long)), herd = part(1.7, 0.8);
+    if (herd) range.stand(pen, left, top, herd);
+    pen.globalCompositeOperation = "destination-over"; lay((i) => range.what[i] !== 2 || herd < 1);
+    pen.globalAlpha = part(0.7, 1.8); pen.drawImage(range.picture, left, top, range.W, range.H); pen.globalAlpha = 1; pen.globalCompositeOperation = "source-over";
+  }
 
   function step(time, box) {
     const age = (time - since) / 1000, stream = Math.max(0, 1 - age / 1.3), loose = shape === "dust", live = plan?.kind === "weigh", ox = box.left, oy = box.top;
+    const wide = range && home.getBoundingClientRect(); if (range) range.move(1 / 60, mouse.x - wide.left, mouse.y - wide.top);
     for (let i = 0; i < N; i++) {
       const s = seed[i];
-      if (live) {
+      if (range) {
+        const at = range.at(i); gx = at.x + wide.left; gy = at.y + wide.top;
+        // Once the herd stands there whole, its dots only keep to it, in case they are scattered again.
+        if (age > 2.6 && range.what[i] === 2) { px[i] = gx; py[i] = gy; vx[i] = vy[i] = 0; size[i] = ts[i]; continue; }
+      } else if (live) {
         const again = run(i, time); gx += ox; gy += oy;
         if (again) { px[i] = gx; py[i] = gy; vx[i] = vy[i] = 0; size[i] = 0; }
       } else {
@@ -199,7 +225,7 @@
     blank = false;
     spare = Math.min(spare + (time - (last || time)), 50); last = time;
     for (let k = 0; spare >= 15.5 && k < 3; k++) { step(time, box); spare -= 16.67; }
-    draw();
+    draw((time - since) / 1000);
   }
 
   addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") { mouse.x = e.clientX; mouse.y = e.clientY; } }, { passive: true });

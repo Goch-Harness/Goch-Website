@@ -25,6 +25,7 @@ export default {
     zerre: {
       h2: "Zərrə comes inside",
       text: "Goch works with any model and is built around none. So that it can answer from the first minute, Zərrə comes with it: an Azerbaijani model that runs on your own computer, without the internet.",
+      more: "More about Zərrə",
       picture: "Zərrə continues a sentence in Azerbaijani. Dots flow to the five words it considers, as many as each word’s chance, and then become the word it takes.",
     },
     window: {
